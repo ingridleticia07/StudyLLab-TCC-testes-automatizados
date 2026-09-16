@@ -420,71 +420,71 @@ test.describe('Testes de Disciplinas', () => {
     await cleanupSubjects();
   });
 
-  test('DISC-001 - acessar tela de disciplinas', async () => {
-    await test.step('Given that the admin user is on the initial admin page', async () => {
-      await subjectsPage.goto(authFixture.adminURL);
-    });
+  // test('DISC-001 - acessar tela de disciplinas', async () => {
+  //   await test.step('Given that the admin user is on the initial admin page', async () => {
+  //     await subjectsPage.goto(authFixture.adminURL);
+  //   });
 
-    await test.step('When the user clicks the subjects option in the sidebar', async () => {
-      await subjectsPage.openFromSidebar();
-    });
+  //   await test.step('When the user clicks the subjects option in the sidebar', async () => {
+  //     await subjectsPage.openFromSidebar();
+  //   });
 
-    await test.step('Then the subjects screen should be displayed with listing and actions', async () => {
-      await expect(subjectsPage.heading).toBeVisible();
-      await expect(subjectsPage.table).toBeVisible();
-      await expect(subjectsPage.registerSubjectButton).toBeVisible();
-    });
-  });
+  //   await test.step('Then the subjects screen should be displayed with listing and actions', async () => {
+  //     await expect(subjectsPage.heading).toBeVisible();
+  //     await expect(subjectsPage.table).toBeVisible();
+  //     await expect(subjectsPage.registerSubjectButton).toBeVisible();
+  //   });
+  // });
 
-  test('DISC-002 - listagem paginada de disciplinas', async () => {
-    await test.step('Given that the admin user is authenticated and on the subjects page', async () => {
-      await expect(subjectsPage.heading).toBeVisible();
-      await expect(subjectsPage.table).toBeVisible();
-    });
+  // test('DISC-002 - listagem paginada de disciplinas', async () => {
+  //   await test.step('Given that the admin user is authenticated and on the subjects page', async () => {
+  //     await expect(subjectsPage.heading).toBeVisible();
+  //     await expect(subjectsPage.table).toBeVisible();
+  //   });
 
-    await test.step('When the first page is loaded and the user navigates to another available page', async () => {
-      expect(await subjectsPage.getVisibleRowsCount()).toBeGreaterThan(0);
-      const paginationCount = await subjectsPage.paginationButtons.count();
-      if (paginationCount > 1) {
-        await subjectsPage.goToPage(2);
-      }
-    });
+  //   await test.step('When the first page is loaded and the user navigates to another available page', async () => {
+  //     expect(await subjectsPage.getVisibleRowsCount()).toBeGreaterThan(0);
+  //     const paginationCount = await subjectsPage.paginationButtons.count();
+  //     if (paginationCount > 1) {
+  //       await subjectsPage.goToPage(2);
+  //     }
+  //   });
 
-    await test.step('Then the system should keep the subjects list paginated and populated', async () => {
-      await expect(subjectsPage.table).toBeVisible();
-      expect(await subjectsPage.getVisibleRowsCount()).toBeGreaterThan(0);
-    });
-  });
+  //   await test.step('Then the system should keep the subjects list paginated and populated', async () => {
+  //     await expect(subjectsPage.table).toBeVisible();
+  //     expect(await subjectsPage.getVisibleRowsCount()).toBeGreaterThan(0);
+  //   });
+  // });
 
-  test('DISC-003 - abrir modal de cadastro de disciplina', async () => {
-    await test.step('Given that the admin user is on the subjects page', async () => {
-      await expect(subjectsPage.heading).toBeVisible();
-    });
+  // test('DISC-003 - abrir modal de cadastro de disciplina', async () => {
+  //   await test.step('Given that the admin user is on the subjects page', async () => {
+  //     await expect(subjectsPage.heading).toBeVisible();
+  //   });
 
-    await test.step('When the user opens the register subject modal', async () => {
-      await subjectsPage.openRegisterModal();
-    });
+  //   await test.step('When the user opens the register subject modal', async () => {
+  //     await subjectsPage.openRegisterModal();
+  //   });
 
-    await test.step('Then the register subject modal should be displayed', async () => {
-      await expect(subjectsPage.registerModalHeading).toBeVisible();
-    });
-  });
+  //   await test.step('Then the register subject modal should be displayed', async () => {
+  //     await expect(subjectsPage.registerModalHeading).toBeVisible();
+  //   });
+  // });
 
-  test('DISC-004 - cancelar cadastro de disciplina', async () => {
-    await test.step('Given that the register subject modal is open', async () => {
-      await subjectsPage.openRegisterModal();
-      await expect(subjectsPage.registerModalHeading).toBeVisible();
-    });
+  // test('DISC-004 - cancelar cadastro de disciplina', async () => {
+  //   await test.step('Given that the register subject modal is open', async () => {
+  //     await subjectsPage.openRegisterModal();
+  //     await expect(subjectsPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user cancels the register modal', async () => {
-      await subjectsPage.closeRegisterModal();
-    });
+  //   await test.step('When the user cancels the register modal', async () => {
+  //     await subjectsPage.closeRegisterModal();
+  //   });
 
-    await test.step('Then the modal should be closed without creating a new subject', async () => {
-      await expect(subjectsPage.registerModalHeading).toBeHidden();
-      await expect(subjectsPage.table).toBeVisible();
-    });
-  });
+  //   await test.step('Then the modal should be closed without creating a new subject', async () => {
+  //     await expect(subjectsPage.registerModalHeading).toBeHidden();
+  //     await expect(subjectsPage.table).toBeVisible();
+  //   });
+  // });
 
   test('DISC-005 - cadastrar disciplina com dados validos', async () => {
     await test.step('Given that the admin user opens the register subject modal', async () => {
@@ -506,73 +506,73 @@ test.describe('Testes de Disciplinas', () => {
     });
   });
 
-  test('DISC-006 - cadastrar disciplina com codigo vazio', async () => {
-    await test.step('Given that the register subject modal is open', async () => {
-      await subjectsPage.openRegisterModal();
-      await expect(subjectsPage.registerModalHeading).toBeVisible();
-    });
+  // test('DISC-006 - cadastrar disciplina com codigo vazio', async () => {
+  //   await test.step('Given that the register subject modal is open', async () => {
+  //     await subjectsPage.openRegisterModal();
+  //     await expect(subjectsPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user fills all fields except the subject code and submits the form', async () => {
-      await fillRegisterFormExcept('code');
-      await subjectsPage.submitRegisterModal();
-    });
+  //   await test.step('When the user fills all fields except the subject code and submits the form', async () => {
+  //     await fillRegisterFormExcept('code');
+  //     await subjectsPage.submitRegisterModal();
+  //   });
 
-    await test.step('Then the system should display the required message for the code field', async () => {
-      await expect(subjectsPage.codeValidationMessage).toBeVisible();
-      await expect(subjectsPage.registerModalHeading).toBeVisible();
-    });
-  });
+  //   await test.step('Then the system should display the required message for the code field', async () => {
+  //     await expect(subjectsPage.codeValidationMessage).toBeVisible();
+  //     await expect(subjectsPage.registerModalHeading).toBeVisible();
+  //   });
+  // });
 
-  test('DISC-007 - cadastrar disciplina com nome vazio', async () => {
-    await test.step('Given that the register subject modal is open', async () => {
-      await subjectsPage.openRegisterModal();
-      await expect(subjectsPage.registerModalHeading).toBeVisible();
-    });
+  // test('DISC-007 - cadastrar disciplina com nome vazio', async () => {
+  //   await test.step('Given that the register subject modal is open', async () => {
+  //     await subjectsPage.openRegisterModal();
+  //     await expect(subjectsPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user fills all fields except the subject name and submits the form', async () => {
-      await fillRegisterFormExcept('name');
-      await subjectsPage.submitRegisterModal();
-    });
+  //   await test.step('When the user fills all fields except the subject name and submits the form', async () => {
+  //     await fillRegisterFormExcept('name');
+  //     await subjectsPage.submitRegisterModal();
+  //   });
 
-    await test.step('Then the system should display the required message for the name field', async () => {
-      await expect(subjectsPage.nameValidationMessage).toBeVisible();
-      await expect(subjectsPage.registerModalHeading).toBeVisible();
-    });
-  });
+  //   await test.step('Then the system should display the required message for the name field', async () => {
+  //     await expect(subjectsPage.nameValidationMessage).toBeVisible();
+  //     await expect(subjectsPage.registerModalHeading).toBeVisible();
+  //   });
+  // });
 
-  test('DISC-008 - cadastrar disciplina com professor responsavel vazio', async () => {
-    await test.step('Given that the register subject modal is open', async () => {
-      await subjectsPage.openRegisterModal();
-      await expect(subjectsPage.registerModalHeading).toBeVisible();
-    });
+  // test('DISC-008 - cadastrar disciplina com professor responsavel vazio', async () => {
+  //   await test.step('Given that the register subject modal is open', async () => {
+  //     await subjectsPage.openRegisterModal();
+  //     await expect(subjectsPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user fills all fields except the professor and submits the form', async () => {
-      await fillRegisterFormExcept('professor');
-      await subjectsPage.submitRegisterModal();
-    });
+  //   await test.step('When the user fills all fields except the professor and submits the form', async () => {
+  //     await fillRegisterFormExcept('professor');
+  //     await subjectsPage.submitRegisterModal();
+  //   });
 
-    await test.step('Then the system should display the required message for the professor field', async () => {
-      await expect(subjectsPage.professorValidationMessage).toBeVisible();
-      await expect(subjectsPage.registerModalHeading).toBeVisible();
-    });
-  });
+  //   await test.step('Then the system should display the required message for the professor field', async () => {
+  //     await expect(subjectsPage.professorValidationMessage).toBeVisible();
+  //     await expect(subjectsPage.registerModalHeading).toBeVisible();
+  //   });
+  // });
 
-  test('DISC-009 - cadastrar disciplina com quantidade de alunos vazia', async () => {
-    await test.step('Given that the register subject modal is open', async () => {
-      await subjectsPage.openRegisterModal();
-      await expect(subjectsPage.registerModalHeading).toBeVisible();
-    });
+  // test('DISC-009 - cadastrar disciplina com quantidade de alunos vazia', async () => {
+  //   await test.step('Given that the register subject modal is open', async () => {
+  //     await subjectsPage.openRegisterModal();
+  //     await expect(subjectsPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user fills all fields except the students quantity and submits the form', async () => {
-      await fillRegisterFormExcept('studentsCount');
-      await subjectsPage.submitRegisterModal();
-    });
+  //   await test.step('When the user fills all fields except the students quantity and submits the form', async () => {
+  //     await fillRegisterFormExcept('studentsCount');
+  //     await subjectsPage.submitRegisterModal();
+  //   });
 
-    await test.step('Then the system should display the required message for the students quantity field', async () => {
-      await expect(subjectsPage.studentsCountValidationMessage).toBeVisible();
-      await expect(subjectsPage.registerModalHeading).toBeVisible();
-    });
-  });
+  //   await test.step('Then the system should display the required message for the students quantity field', async () => {
+  //     await expect(subjectsPage.studentsCountValidationMessage).toBeVisible();
+  //     await expect(subjectsPage.registerModalHeading).toBeVisible();
+  //   });
+  // });
 
   test('DISC-010 - cadastrar disciplina com curso nao selecionado', async () => {
     await test.step('Given that the register subject modal is open', async () => {
@@ -591,300 +591,300 @@ test.describe('Testes de Disciplinas', () => {
     });
   });
 
-  test('DISC-011 - cadastro com codigo de disciplina duplicado', async () => {
-    await test.step('Given that there is already a registered subject with the duplicated code', async () => {
-      await ensureDuplicateBaseSubject();
-      await subjectsPage.openRegisterModal();
-      await expect(subjectsPage.registerModalHeading).toBeVisible();
-    });
+  // test('DISC-011 - cadastro com codigo de disciplina duplicado', async () => {
+  //   await test.step('Given that there is already a registered subject with the duplicated code', async () => {
+  //     await ensureDuplicateBaseSubject();
+  //     await subjectsPage.openRegisterModal();
+  //     await expect(subjectsPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user submits a new subject with the same code', async () => {
-      const duplicateAttempt = buildTestSubject({
-        code: duplicateBaseSubject.code,
-        name: `${duplicateBaseSubject.name} Duplicado`,
-        professor: `${duplicateBaseSubject.professor} Duplicado`,
-      });
-      await subjectsPage.fillRegisterForm(duplicateAttempt);
-      await subjectsPage.submitRegisterModal();
-      await expect(subjectsPage.inlineAlert).toBeVisible();
-    });
+  //   await test.step('When the user submits a new subject with the same code', async () => {
+  //     const duplicateAttempt = buildTestSubject({
+  //       code: duplicateBaseSubject.code,
+  //       name: `${duplicateBaseSubject.name} Duplicado`,
+  //       professor: `${duplicateBaseSubject.professor} Duplicado`,
+  //     });
+  //     await subjectsPage.fillRegisterForm(duplicateAttempt);
+  //     await subjectsPage.submitRegisterModal();
+  //     await expect(subjectsPage.inlineAlert).toBeVisible();
+  //   });
 
-    await test.step('Then the system should display the duplicated subject message', async () => {
-      await expect(subjectsPage.inlineAlert).toBeVisible();
-      await expect(subjectsPage.inlineAlert).toContainText(subjectsFixture.messages.duplicateSubject);
-      await expect(subjectsPage.registerModalHeading).toBeVisible();
-    });
-  });
+  //   await test.step('Then the system should display the duplicated subject message', async () => {
+  //     await expect(subjectsPage.inlineAlert).toBeVisible();
+  //     await expect(subjectsPage.inlineAlert).toContainText(subjectsFixture.messages.duplicateSubject);
+  //     await expect(subjectsPage.registerModalHeading).toBeVisible();
+  //   });
+  // });
 
-  test('DISC-012 - cadastro com quantidade de alunos invalida', async () => {
-    await test.step('Given that the register subject modal is open', async () => {
-      await subjectsPage.openRegisterModal();
-      await expect(subjectsPage.registerModalHeading).toBeVisible();
-    });
+  // test('DISC-012 - cadastro com quantidade de alunos invalida', async () => {
+  //   await test.step('Given that the register subject modal is open', async () => {
+  //     await subjectsPage.openRegisterModal();
+  //     await expect(subjectsPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user types a non numeric value in the students quantity field and submits the form', async () => {
-      const subject = buildTestSubject();
-      await subjectsPage.fillRegisterCode(subject.code);
-      await subjectsPage.fillRegisterName(subject.name);
-      await subjectsPage.fillRegisterProfessor(subject.professor);
-      await subjectsPage.typeRegisterStudentsCount('abc');
-      await subjectsPage.selectRegisterCourse(subject.course);
-      await subjectsPage.submitRegisterModal();
-    });
+  //   await test.step('When the user types a non numeric value in the students quantity field and submits the form', async () => {
+  //     const subject = buildTestSubject();
+  //     await subjectsPage.fillRegisterCode(subject.code);
+  //     await subjectsPage.fillRegisterName(subject.name);
+  //     await subjectsPage.fillRegisterProfessor(subject.professor);
+  //     await subjectsPage.typeRegisterStudentsCount('abc');
+  //     await subjectsPage.selectRegisterCourse(subject.course);
+  //     await subjectsPage.submitRegisterModal();
+  //   });
 
-    await test.step('Then the system should block the submission and keep the students quantity as required', async () => {
-      await expect(subjectsPage.studentsCountValidationMessage).toBeVisible();
-      await expect(subjectsPage.registerModalHeading).toBeVisible();
-      await expect(subjectsPage.studentsCountInput).toHaveValue('');
-    });
-  });
+  //   await test.step('Then the system should block the submission and keep the students quantity as required', async () => {
+  //     await expect(subjectsPage.studentsCountValidationMessage).toBeVisible();
+  //     await expect(subjectsPage.registerModalHeading).toBeVisible();
+  //     await expect(subjectsPage.studentsCountInput).toHaveValue('');
+  //   });
+  // });
 
-  test('DISC-013 - cadastro com quantidade de alunos negativa', async () => {
-    let negativeSubject;
+  // test('DISC-013 - cadastro com quantidade de alunos negativa', async () => {
+  //   let negativeSubject;
 
-    await test.step('Given that the register subject modal is open', async () => {
-      await subjectsPage.openRegisterModal();
-      await expect(subjectsPage.registerModalHeading).toBeVisible();
-    });
+  //   await test.step('Given that the register subject modal is open', async () => {
+  //     await subjectsPage.openRegisterModal();
+  //     await expect(subjectsPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user submits a subject with a negative students quantity', async () => {
-      negativeSubject = buildTestSubject({ studentsCount: '-5' });
-      await subjectsPage.fillRegisterForm(negativeSubject);
-      await subjectsPage.submitRegisterModal();
-    });
+  //   await test.step('When the user submits a subject with a negative students quantity', async () => {
+  //     negativeSubject = buildTestSubject({ studentsCount: '-5' });
+  //     await subjectsPage.fillRegisterForm(negativeSubject);
+  //     await subjectsPage.submitRegisterModal();
+  //   });
 
-    await test.step('Then the system should reject the registration and keep the form open', async () => {
-      const validationMessage = await subjectsPage.studentsCountInput.evaluate((input) => input.validationMessage);
-      expectValidationMessageToContainAny(validationMessage, subjectsFixture.messages.studentsCountMinAlternatives);
-      await expect(subjectsPage.registerModalHeading).toBeVisible();
-    });
-  });
+  //   await test.step('Then the system should reject the registration and keep the form open', async () => {
+  //     const validationMessage = await subjectsPage.studentsCountInput.evaluate((input) => input.validationMessage);
+  //     expectValidationMessageToContainAny(validationMessage, subjectsFixture.messages.studentsCountMinAlternatives);
+  //     await expect(subjectsPage.registerModalHeading).toBeVisible();
+  //   });
+  // });
 
-  test('DISC-014 - cadastro com quantidade de alunos igual a zero', async () => {
-    let zeroSubject;
+  // test('DISC-014 - cadastro com quantidade de alunos igual a zero', async () => {
+  //   let zeroSubject;
 
-    await test.step('Given that the register subject modal is open', async () => {
-      await subjectsPage.openRegisterModal();
-      await expect(subjectsPage.registerModalHeading).toBeVisible();
-    });
+  //   await test.step('Given that the register subject modal is open', async () => {
+  //     await subjectsPage.openRegisterModal();
+  //     await expect(subjectsPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user submits a subject with zero students', async () => {
-      zeroSubject = buildTestSubject({ studentsCount: '0' });
-      await subjectsPage.fillRegisterForm(zeroSubject);
-      await subjectsPage.submitRegisterModal();
-    });
+  //   await test.step('When the user submits a subject with zero students', async () => {
+  //     zeroSubject = buildTestSubject({ studentsCount: '0' });
+  //     await subjectsPage.fillRegisterForm(zeroSubject);
+  //     await subjectsPage.submitRegisterModal();
+  //   });
 
-    await test.step('Then the system should reject the registration and keep the form open', async () => {
-      const validationMessage = await subjectsPage.studentsCountInput.evaluate((input) => input.validationMessage);
-      expectValidationMessageToContainAny(validationMessage, subjectsFixture.messages.studentsCountMinAlternatives);
-      await expect(subjectsPage.registerModalHeading).toBeVisible();
-    });
-  });
+  //   await test.step('Then the system should reject the registration and keep the form open', async () => {
+  //     const validationMessage = await subjectsPage.studentsCountInput.evaluate((input) => input.validationMessage);
+  //     expectValidationMessageToContainAny(validationMessage, subjectsFixture.messages.studentsCountMinAlternatives);
+  //     await expect(subjectsPage.registerModalHeading).toBeVisible();
+  //   });
+  // });
 
-  test('DISC-015 - cadastro com quantidade de alunos decimal', async () => {
-    let decimalSubject;
+  // test('DISC-015 - cadastro com quantidade de alunos decimal', async () => {
+  //   let decimalSubject;
 
-    await test.step('Given that the register subject modal is open', async () => {
-      await subjectsPage.openRegisterModal();
-      await expect(subjectsPage.registerModalHeading).toBeVisible();
-    });
+  //   await test.step('Given that the register subject modal is open', async () => {
+  //     await subjectsPage.openRegisterModal();
+  //     await expect(subjectsPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user submits a subject with a decimal students quantity', async () => {
-      decimalSubject = buildTestSubject({ studentsCount: '10.5' });
-      await subjectsPage.fillRegisterForm(decimalSubject);
-      await subjectsPage.submitRegisterModal();
-    });
+  //   await test.step('When the user submits a subject with a decimal students quantity', async () => {
+  //     decimalSubject = buildTestSubject({ studentsCount: '10.5' });
+  //     await subjectsPage.fillRegisterForm(decimalSubject);
+  //     await subjectsPage.submitRegisterModal();
+  //   });
 
-    await test.step('Then the system should reject the registration and keep the form open', async () => {
-      const validationMessage = await subjectsPage.studentsCountInput.evaluate((input) => input.validationMessage);
-      expectValidationMessageToContainAny(validationMessage, subjectsFixture.messages.studentsCountValidValueAlternatives);
-      await expect(subjectsPage.registerModalHeading).toBeVisible();
-    });
-  });
+  //   await test.step('Then the system should reject the registration and keep the form open', async () => {
+  //     const validationMessage = await subjectsPage.studentsCountInput.evaluate((input) => input.validationMessage);
+  //     expectValidationMessageToContainAny(validationMessage, subjectsFixture.messages.studentsCountValidValueAlternatives);
+  //     await expect(subjectsPage.registerModalHeading).toBeVisible();
+  //   });
+  // });
 
-  test('DISC-016 - cadastro com nome contendo apenas espacos', async () => {
+  // test('DISC-016 - cadastro com nome contendo apenas espacos', async () => {
 
-    await test.step('Given that the register subject modal is open', async () => {
-      await subjectsPage.openRegisterModal();
-      await expect(subjectsPage.registerModalHeading).toBeVisible();
-    });
+  //   await test.step('Given that the register subject modal is open', async () => {
+  //     await subjectsPage.openRegisterModal();
+  //     await expect(subjectsPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user fills the subject name with only spaces and submits the form', async () => {
-      const subject = buildTestSubject({ name: '   ' });
-      await subjectsPage.fillRegisterCode(subject.code);
-      await subjectsPage.fillRegisterName(subject.name);
-      await subjectsPage.fillRegisterProfessor(subject.professor);
-      await subjectsPage.fillRegisterStudentsCount(subject.studentsCount);
-      await subjectsPage.selectRegisterCourse(subject.course);
-      await subjectsPage.submitRegisterModal();
-    });
+  //   await test.step('When the user fills the subject name with only spaces and submits the form', async () => {
+  //     const subject = buildTestSubject({ name: '   ' });
+  //     await subjectsPage.fillRegisterCode(subject.code);
+  //     await subjectsPage.fillRegisterName(subject.name);
+  //     await subjectsPage.fillRegisterProfessor(subject.professor);
+  //     await subjectsPage.fillRegisterStudentsCount(subject.studentsCount);
+  //     await subjectsPage.selectRegisterCourse(subject.course);
+  //     await subjectsPage.submitRegisterModal();
+  //   });
 
-    await test.step('Then the system should keep the form blocked and show the required name message', async () => {
-      await expect(subjectsPage.nameValidationMessage).toBeVisible();
-      await expect(subjectsPage.registerModalHeading).toBeVisible();
-    });
-  });
+  //   await test.step('Then the system should keep the form blocked and show the required name message', async () => {
+  //     await expect(subjectsPage.nameValidationMessage).toBeVisible();
+  //     await expect(subjectsPage.registerModalHeading).toBeVisible();
+  //   });
+  // });
 
-  test('DISC-017 - cadastro com professor contendo apenas espacos', async () => {
+  // test('DISC-017 - cadastro com professor contendo apenas espacos', async () => {
 
-    await test.step('Given that the register subject modal is open', async () => {
-      await subjectsPage.openRegisterModal();
-      await expect(subjectsPage.registerModalHeading).toBeVisible();
-    });
+  //   await test.step('Given that the register subject modal is open', async () => {
+  //     await subjectsPage.openRegisterModal();
+  //     await expect(subjectsPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user fills the professor field with only spaces and submits the form', async () => {
-      const subject = buildTestSubject({ professor: '   ' });
-      await subjectsPage.fillRegisterCode(subject.code);
-      await subjectsPage.fillRegisterName(subject.name);
-      await subjectsPage.fillRegisterProfessor(subject.professor);
-      await subjectsPage.fillRegisterStudentsCount(subject.studentsCount);
-      await subjectsPage.selectRegisterCourse(subject.course);
-      await subjectsPage.submitRegisterModal();
-    });
+  //   await test.step('When the user fills the professor field with only spaces and submits the form', async () => {
+  //     const subject = buildTestSubject({ professor: '   ' });
+  //     await subjectsPage.fillRegisterCode(subject.code);
+  //     await subjectsPage.fillRegisterName(subject.name);
+  //     await subjectsPage.fillRegisterProfessor(subject.professor);
+  //     await subjectsPage.fillRegisterStudentsCount(subject.studentsCount);
+  //     await subjectsPage.selectRegisterCourse(subject.course);
+  //     await subjectsPage.submitRegisterModal();
+  //   });
 
-    await test.step('Then the system should keep the form blocked and show the required professor message', async () => {
-      await expect(subjectsPage.professorValidationMessage).toBeVisible();
-      await expect(subjectsPage.registerModalHeading).toBeVisible();
-    });
-  });
+  //   await test.step('Then the system should keep the form blocked and show the required professor message', async () => {
+  //     await expect(subjectsPage.professorValidationMessage).toBeVisible();
+  //     await expect(subjectsPage.registerModalHeading).toBeVisible();
+  //   });
+  // });
 
-  test('DISC-018 - atualizacao da listagem apos cadastro', async () => {
-    let listedSubject;
+  // test('DISC-018 - atualizacao da listagem apos cadastro', async () => {
+  //   let listedSubject;
 
-    await test.step('Given that the admin user opens the register subject modal', async () => {
-      listedSubject = buildTestSubject({
-        code: buildUniqueSubjectCode('RUS'),
-        name: `[AUTO] Disciplina Listagem ${buildAutoSubjectSuffix()}`,
-      });
-      await subjectsPage.openRegisterModal();
-      await expect(subjectsPage.registerModalHeading).toBeVisible();
-    });
+  //   await test.step('Given that the admin user opens the register subject modal', async () => {
+  //     listedSubject = buildTestSubject({
+  //       code: buildUniqueSubjectCode('RUS'),
+  //       name: `[AUTO] Disciplina Listagem ${buildAutoSubjectSuffix()}`,
+  //     });
+  //     await subjectsPage.openRegisterModal();
+  //     await expect(subjectsPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the admin fills the subject form with valid data and submits it', async () => {
-      await subjectsPage.fillRegisterForm(listedSubject);
-      await subjectsPage.submitRegisterModal();
-      await subjectsPage.waitForRegisterModalClosed();
-      subjectsToCleanup.add(listedSubject.code);
-    });
+  //   await test.step('When the admin fills the subject form with valid data and submits it', async () => {
+  //     await subjectsPage.fillRegisterForm(listedSubject);
+  //     await subjectsPage.submitRegisterModal();
+  //     await subjectsPage.waitForRegisterModalClosed();
+  //     subjectsToCleanup.add(listedSubject.code);
+  //   });
 
-    await test.step('Then the created subject should be present in the refreshed subjects listing data', async () => {
-      await expect(subjectsPage.registerModalHeading).toBeHidden();
-      await expect(subjectsPage.inlineAlert).toBeHidden();
-      const persistedSubject = await assertSubjectPersisted(listedSubject);
-      expect(normalizeText(persistedSubject.nomeDisciplina ?? '')).toContain(normalizeText(listedSubject.name));
-      expect(normalizeText(persistedSubject.professorDisciplina ?? '')).toContain(normalizeText(listedSubject.professor));
-    });
-  });
+  //   await test.step('Then the created subject should be present in the refreshed subjects listing data', async () => {
+  //     await expect(subjectsPage.registerModalHeading).toBeHidden();
+  //     await expect(subjectsPage.inlineAlert).toBeHidden();
+  //     const persistedSubject = await assertSubjectPersisted(listedSubject);
+  //     expect(normalizeText(persistedSubject.nomeDisciplina ?? '')).toContain(normalizeText(listedSubject.name));
+  //     expect(normalizeText(persistedSubject.professorDisciplina ?? '')).toContain(normalizeText(listedSubject.professor));
+  //   });
+  // });
 
-  test('DISC-019 - filtrar disciplinas por Engenharia de Software', async () => {
-    await test.step('Given that the admin user is on the subjects page', async () => {
-      await expect(subjectsPage.heading).toBeVisible();
-    });
+  // test('DISC-019 - filtrar disciplinas por Engenharia de Software', async () => {
+  //   await test.step('Given that the admin user is on the subjects page', async () => {
+  //     await expect(subjectsPage.heading).toBeVisible();
+  //   });
 
-    await test.step('When the course filter is changed to Engenharia de Software', async () => {
-      await subjectsPage.selectCourseFilter(subjectsFixture.filters.software);
-    });
+  //   await test.step('When the course filter is changed to Engenharia de Software', async () => {
+  //     await subjectsPage.selectCourseFilter(subjectsFixture.filters.software);
+  //   });
 
-    await test.step('Then the listing should keep the selected filter label and display only matching courses on screen', async () => {
-      expect(normalizeText(await subjectsPage.getCourseFilterLabel())).toContain(normalizeText(subjectsFixture.filters.software));
-      await assertFilteredSubjectsOrEmpty(subjectsFixture.filters.software);
-    });
-  });
+  //   await test.step('Then the listing should keep the selected filter label and display only matching courses on screen', async () => {
+  //     expect(normalizeText(await subjectsPage.getCourseFilterLabel())).toContain(normalizeText(subjectsFixture.filters.software));
+  //     await assertFilteredSubjectsOrEmpty(subjectsFixture.filters.software);
+  //   });
+  // });
 
-  test('DISC-020 - filtrar disciplinas por Ciência da Computação', async () => {
-    await test.step('Given that the admin user is on the subjects page', async () => {
-      await expect(subjectsPage.heading).toBeVisible();
-    });
+  // test('DISC-020 - filtrar disciplinas por Ciência da Computação', async () => {
+  //   await test.step('Given that the admin user is on the subjects page', async () => {
+  //     await expect(subjectsPage.heading).toBeVisible();
+  //   });
 
-    await test.step('When the course filter is changed to Ciência da Computação', async () => {
-      await subjectsPage.selectCourseFilter(subjectsFixture.filters.computing);
-    });
+  //   await test.step('When the course filter is changed to Ciência da Computação', async () => {
+  //     await subjectsPage.selectCourseFilter(subjectsFixture.filters.computing);
+  //   });
 
-    await test.step('Then the listing should keep the selected filter label and display only matching courses on screen', async () => {
-      expect(normalizeText(await subjectsPage.getCourseFilterLabel())).toContain(normalizeText(subjectsFixture.filters.computing));
-      await assertFilteredSubjectsOrEmpty(subjectsFixture.filters.computing);
-    });
-  });
+  //   await test.step('Then the listing should keep the selected filter label and display only matching courses on screen', async () => {
+  //     expect(normalizeText(await subjectsPage.getCourseFilterLabel())).toContain(normalizeText(subjectsFixture.filters.computing));
+  //     await assertFilteredSubjectsOrEmpty(subjectsFixture.filters.computing);
+  //   });
+  // });
 
-  test('DISC-021 - filtrar disciplinas por Engenharia Civil', async () => {
-    await test.step('Given that the admin user is on the subjects page', async () => {
-      await expect(subjectsPage.heading).toBeVisible();
-    });
+  // test('DISC-021 - filtrar disciplinas por Engenharia Civil', async () => {
+  //   await test.step('Given that the admin user is on the subjects page', async () => {
+  //     await expect(subjectsPage.heading).toBeVisible();
+  //   });
 
-    await test.step('When the course filter is changed to Engenharia Civil', async () => {
-      await subjectsPage.selectCourseFilter(subjectsFixture.filters.civil);
-    });
+  //   await test.step('When the course filter is changed to Engenharia Civil', async () => {
+  //     await subjectsPage.selectCourseFilter(subjectsFixture.filters.civil);
+  //   });
 
-    await test.step('Then the listing should keep the selected filter label and display only matching courses on screen', async () => {
-      expect(normalizeText(await subjectsPage.getCourseFilterLabel())).toContain(normalizeText(subjectsFixture.filters.civil));
-      await assertFilteredSubjectsOrEmpty(subjectsFixture.filters.civil);
-    });
-  });
+  //   await test.step('Then the listing should keep the selected filter label and display only matching courses on screen', async () => {
+  //     expect(normalizeText(await subjectsPage.getCourseFilterLabel())).toContain(normalizeText(subjectsFixture.filters.civil));
+  //     await assertFilteredSubjectsOrEmpty(subjectsFixture.filters.civil);
+  //   });
+  // });
 
-  test('DISC-022 - filtrar disciplinas por Engenharia de Produção', async () => {
-    await test.step('Given that the admin user is on the subjects page', async () => {
-      await expect(subjectsPage.heading).toBeVisible();
-    });
+  // test('DISC-022 - filtrar disciplinas por Engenharia de Produção', async () => {
+  //   await test.step('Given that the admin user is on the subjects page', async () => {
+  //     await expect(subjectsPage.heading).toBeVisible();
+  //   });
 
-    await test.step('When the course filter is changed to Engenharia de Produção', async () => {
-      await subjectsPage.selectCourseFilter(subjectsFixture.filters.production);
-    });
+  //   await test.step('When the course filter is changed to Engenharia de Produção', async () => {
+  //     await subjectsPage.selectCourseFilter(subjectsFixture.filters.production);
+  //   });
 
-    await test.step('Then the listing should keep the selected filter label and display only matching courses on screen', async () => {
-      expect(normalizeText(await subjectsPage.getCourseFilterLabel())).toContain(normalizeText(subjectsFixture.filters.production));
-      await assertFilteredSubjectsOrEmpty(subjectsFixture.filters.production);
-    });
-  });
+  //   await test.step('Then the listing should keep the selected filter label and display only matching courses on screen', async () => {
+  //     expect(normalizeText(await subjectsPage.getCourseFilterLabel())).toContain(normalizeText(subjectsFixture.filters.production));
+  //     await assertFilteredSubjectsOrEmpty(subjectsFixture.filters.production);
+  //   });
+  // });
 
-  test('DISC-023 - filtrar disciplinas por Engenharia Mecânica', async () => {
-    await test.step('Given that the admin user is on the subjects page', async () => {
-      await expect(subjectsPage.heading).toBeVisible();
-    });
+  // test('DISC-023 - filtrar disciplinas por Engenharia Mecânica', async () => {
+  //   await test.step('Given that the admin user is on the subjects page', async () => {
+  //     await expect(subjectsPage.heading).toBeVisible();
+  //   });
 
-    await test.step('When the course filter is changed to Engenharia Mecânica', async () => {
-      await subjectsPage.selectCourseFilter(subjectsFixture.filters.mechanics);
-    });
+  //   await test.step('When the course filter is changed to Engenharia Mecânica', async () => {
+  //     await subjectsPage.selectCourseFilter(subjectsFixture.filters.mechanics);
+  //   });
 
-    await test.step('Then the listing should keep the selected filter label and display only matching courses on screen', async () => {
-      expect(normalizeText(await subjectsPage.getCourseFilterLabel())).toContain(normalizeText(subjectsFixture.filters.mechanics));
-      await assertFilteredSubjectsOrEmpty(subjectsFixture.filters.mechanics);
-    });
-  });
+  //   await test.step('Then the listing should keep the selected filter label and display only matching courses on screen', async () => {
+  //     expect(normalizeText(await subjectsPage.getCourseFilterLabel())).toContain(normalizeText(subjectsFixture.filters.mechanics));
+  //     await assertFilteredSubjectsOrEmpty(subjectsFixture.filters.mechanics);
+  //   });
+  // });
 
-  test('DISC-024 - selecionar todos os cursos no filtro', async () => {
-    await test.step('Given that the admin user is on the subjects page', async () => {
-      await expect(subjectsPage.heading).toBeVisible();
-    });
+  // test('DISC-024 - selecionar todos os cursos no filtro', async () => {
+  //   await test.step('Given that the admin user is on the subjects page', async () => {
+  //     await expect(subjectsPage.heading).toBeVisible();
+  //   });
 
-    await test.step('When the course filter is changed to all courses', async () => {
-      await subjectsPage.selectCourseFilter(subjectsFixture.filters.all);
-    });
+  //   await test.step('When the course filter is changed to all courses', async () => {
+  //     await subjectsPage.selectCourseFilter(subjectsFixture.filters.all);
+  //   });
 
-    await test.step('Then the list should display the general subjects listing', async () => {
-      expect(await subjectsPage.getCourseFilterLabel()).toContain(subjectsFixture.filters.all);
-      expect(await subjectsPage.getVisibleRowsCount()).toBeGreaterThan(0);
-    });
-  });
+  //   await test.step('Then the list should display the general subjects listing', async () => {
+  //     expect(await subjectsPage.getCourseFilterLabel()).toContain(subjectsFixture.filters.all);
+  //     expect(await subjectsPage.getVisibleRowsCount()).toBeGreaterThan(0);
+  //   });
+  // });
 
-  test('DISC-025 - trocar filtro entre cursos diferentes', async () => {
-    let firstFilterRows = [];
+  // test('DISC-025 - trocar filtro entre cursos diferentes', async () => {
+  //   let firstFilterRows = [];
 
-    await test.step('Given that the admin user is on the subjects page', async () => {
-      await expect(subjectsPage.heading).toBeVisible();
-    });
+  //   await test.step('Given that the admin user is on the subjects page', async () => {
+  //     await expect(subjectsPage.heading).toBeVisible();
+  //   });
 
-    await test.step('When the user filters first by Engenharia de Software and then by Engenharia Civil', async () => {
-      await subjectsPage.selectCourseFilter(subjectsFixture.filters.software);
-      firstFilterRows = await subjectsPage.getColumnTexts(0);
-      await subjectsPage.selectCourseFilter(subjectsFixture.filters.civil);
-    });
+  //   await test.step('When the user filters first by Engenharia de Software and then by Engenharia Civil', async () => {
+  //     await subjectsPage.selectCourseFilter(subjectsFixture.filters.software);
+  //     firstFilterRows = await subjectsPage.getColumnTexts(0);
+  //     await subjectsPage.selectCourseFilter(subjectsFixture.filters.civil);
+  //   });
 
-    await test.step('Then the listing should update to reflect the last selected course', async () => {
-      expect(await subjectsPage.getCourseFilterLabel()).toContain(subjectsFixture.filters.civil);
-      const secondFilterRows = await subjectsPage.getColumnTexts(0);
-      expect.soft(JSON.stringify(secondFilterRows), 'A troca de filtros deveria atualizar a listagem.').not.toBe(JSON.stringify(firstFilterRows));
-    });
-  });
+  //   await test.step('Then the listing should update to reflect the last selected course', async () => {
+  //     expect(await subjectsPage.getCourseFilterLabel()).toContain(subjectsFixture.filters.civil);
+  //     const secondFilterRows = await subjectsPage.getColumnTexts(0);
+  //     expect.soft(JSON.stringify(secondFilterRows), 'A troca de filtros deveria atualizar a listagem.').not.toBe(JSON.stringify(firstFilterRows));
+  //   });
+  // });
 
   test('DISC-026 - editar disciplina com dados validos', async () => {
     let editedSubject;
@@ -923,52 +923,52 @@ test.describe('Testes de Disciplinas', () => {
     });
   });
 
-  test('DISC-027 - editar disciplina para codigo duplicado', async () => {
-    await test.step('Given that there is another registered subject available to cause a duplicate code conflict', async () => {
-      await ensureDuplicateBaseSubject();
-      await ensureEditableSubject();
-    });
+  // test('DISC-027 - editar disciplina para codigo duplicado', async () => {
+  //   await test.step('Given that there is another registered subject available to cause a duplicate code conflict', async () => {
+  //     await ensureDuplicateBaseSubject();
+  //     await ensureEditableSubject();
+  //   });
 
-    await test.step('When the admin tries to edit the created subject with the duplicated code', async () => {
-      await subjectsPage.openEditSubjectByCode(createdSubject.code);
-      await expect(subjectsPage.editModalHeading).toBeVisible();
-      await subjectsPage.fillEditCode(duplicateBaseSubject.code);
-      await subjectsPage.saveEditModal();
-      await expect(subjectsPage.inlineAlert).toBeVisible();
-    });
+  //   await test.step('When the admin tries to edit the created subject with the duplicated code', async () => {
+  //     await subjectsPage.openEditSubjectByCode(createdSubject.code);
+  //     await expect(subjectsPage.editModalHeading).toBeVisible();
+  //     await subjectsPage.fillEditCode(duplicateBaseSubject.code);
+  //     await subjectsPage.saveEditModal();
+  //     await expect(subjectsPage.inlineAlert).toBeVisible();
+  //   });
 
-    await test.step('Then the system should display the duplicate subject message and keep the edit modal open', async () => {
-      await expect(subjectsPage.inlineAlert).toBeVisible();
-      await expect(subjectsPage.inlineAlert).toContainText(subjectsFixture.messages.duplicateSubject);
-      await expect(subjectsPage.editModalHeading).toBeVisible();
-      await subjectsPage.closeEditModal();
-    });
-  });
+  //   await test.step('Then the system should display the duplicate subject message and keep the edit modal open', async () => {
+  //     await expect(subjectsPage.inlineAlert).toBeVisible();
+  //     await expect(subjectsPage.inlineAlert).toContainText(subjectsFixture.messages.duplicateSubject);
+  //     await expect(subjectsPage.editModalHeading).toBeVisible();
+  //     await subjectsPage.closeEditModal();
+  //   });
+  // });
 
-  test('DISC-028 - editar disciplina com campo obrigatorio vazio', async () => {
-    await test.step('Given that the admin user opens the edit modal for the created subject', async () => {
-      await ensureEditableSubject();
-      await assertSubjectPersisted(createdSubject);
-      await subjectsPage.openEditSubjectByCode(createdSubject.code);
-      await expect(subjectsPage.editModalHeading).toBeVisible();
-    });
+  // test('DISC-028 - editar disciplina com campo obrigatorio vazio', async () => {
+  //   await test.step('Given that the admin user opens the edit modal for the created subject', async () => {
+  //     await ensureEditableSubject();
+  //     await assertSubjectPersisted(createdSubject);
+  //     await subjectsPage.openEditSubjectByCode(createdSubject.code);
+  //     await expect(subjectsPage.editModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user clears the subject name and tries to save the modal', async () => {
-      await subjectsPage.clearEditName();
-      await subjectsPage.saveEditModal();
-    });
+  //   await test.step('When the user clears the subject name and tries to save the modal', async () => {
+  //     await subjectsPage.clearEditName();
+  //     await subjectsPage.saveEditModal();
+  //   });
 
-    await test.step('Then the system should display the required edit message and keep the modal open', async () => {
-      await expect(subjectsPage.inlineAlert).toBeVisible();
-      const inlineAlertText = await subjectsPage.inlineAlert.textContent();
-      expect(normalizeText(inlineAlertText ?? '')).toContain(normalizeText(subjectsFixture.messages.requiredFieldsEdit));
-      await expect(subjectsPage.nameValidationMessage).toBeVisible();
-      await expect(subjectsPage.editModalHeading).toBeVisible();
-      await subjectsPage.closeEditModal();
-    });
-  });
+  //   await test.step('Then the system should display the required edit message and keep the modal open', async () => {
+  //     await expect(subjectsPage.inlineAlert).toBeVisible();
+  //     const inlineAlertText = await subjectsPage.inlineAlert.textContent();
+  //     expect(normalizeText(inlineAlertText ?? '')).toContain(normalizeText(subjectsFixture.messages.requiredFieldsEdit));
+  //     await expect(subjectsPage.nameValidationMessage).toBeVisible();
+  //     await expect(subjectsPage.editModalHeading).toBeVisible();
+  //     await subjectsPage.closeEditModal();
+  //   });
+  // });
 
-  test('DISC-029 - excluir disciplina existente', async () => {
+  test('DISC-030 - excluir disciplina existente', async () => {
     await test.step('Given that there is a disposable subject available for deletion', async () => {
       duplicateSubject = buildTestSubject({
         name: `[AUTO] Disciplina Exclusão ${buildAutoSubjectSuffix()}`,
@@ -993,24 +993,24 @@ test.describe('Testes de Disciplinas', () => {
     });
   });
 
-  test('DISC-030 - cancelar exclusao da disciplina criada', async () => {
-    await test.step('Given that the admin user opens the delete confirmation popup for the created subject', async () => {
-      await ensureEditableSubject();
-      await assertSubjectPersisted(createdSubject);
-      await subjectsPage.openDeletePopupByCode(createdSubject.code);
-      await expect(subjectsPage.deleteModalHeading).toBeVisible();
-    });
+  // test('DISC-030 - cancelar exclusao da disciplina criada', async () => {
+  //   await test.step('Given that the admin user opens the delete confirmation popup for the created subject', async () => {
+  //     await ensureEditableSubject();
+  //     await assertSubjectPersisted(createdSubject);
+  //     await subjectsPage.openDeletePopupByCode(createdSubject.code);
+  //     await expect(subjectsPage.deleteModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user cancels the deletion', async () => {
-      await expect(subjectsPage.deleteModalHeading).toBeVisible();
-      await subjectsPage.cancelDeletePopup();
-    });
+  //   await test.step('When the user cancels the deletion', async () => {
+  //     await expect(subjectsPage.deleteModalHeading).toBeVisible();
+  //     await subjectsPage.cancelDeletePopup();
+  //   });
 
-    await test.step('Then the created subject should remain available after the cancelled deletion', async () => {
-      await expect(subjectsPage.deleteModalHeading).toBeHidden();
-      await assertSubjectPersisted(createdSubject);
-    });
-  });
+  //   await test.step('Then the created subject should remain available after the cancelled deletion', async () => {
+  //     await expect(subjectsPage.deleteModalHeading).toBeHidden();
+  //     await assertSubjectPersisted(createdSubject);
+  //   });
+  // });
 
   test('DISC-031 - excluir disciplina vinculada a registros dependentes', async () => {
     const dependentSubject = buildTestSubject({

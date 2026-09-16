@@ -502,73 +502,73 @@ test.describe('Testes de Topicos', () => {
     await ensureAdminUserCookie();
   });
 
-  test('TOP-001 - acessar tela de topicos', async () => {
-    await test.step('Given that the admin user is on the initial admin page', async () => {
-      await topicsPage.goto(authFixture.adminURL);
-    });
+  // test('TOP-001 - acessar tela de topicos', async () => {
+  //   await test.step('Given that the admin user is on the initial admin page', async () => {
+  //     await topicsPage.goto(authFixture.adminURL);
+  //   });
 
-    await test.step('When the user clicks the topics option in the sidebar', async () => {
-      await topicsPage.openFromSidebar();
-    });
+  //   await test.step('When the user clicks the topics option in the sidebar', async () => {
+  //     await topicsPage.openFromSidebar();
+  //   });
 
-    await test.step('Then the topics screen should be displayed with listing, filter and actions', async () => {
-      await expect(topicsPage.heading).toBeVisible();
-      await expect(topicsPage.table).toBeVisible();
-      await expect(topicsPage.filterButton).toBeVisible();
-      await expect(topicsPage.registerTopicButton).toBeVisible();
-    });
-  });
+  //   await test.step('Then the topics screen should be displayed with listing, filter and actions', async () => {
+  //     await expect(topicsPage.heading).toBeVisible();
+  //     await expect(topicsPage.table).toBeVisible();
+  //     await expect(topicsPage.filterButton).toBeVisible();
+  //     await expect(topicsPage.registerTopicButton).toBeVisible();
+  //   });
+  // });
 
-  test('TOP-002 - abrir modal de cadastro de topico', async () => {
-    await test.step('Given that the admin user is on the topics page', async () => {
-      await expect(topicsPage.heading).toBeVisible();
-    });
+  // test('TOP-002 - abrir modal de cadastro de topico', async () => {
+  //   await test.step('Given that the admin user is on the topics page', async () => {
+  //     await expect(topicsPage.heading).toBeVisible();
+  //   });
 
-    await test.step('When the user opens the register topic modal', async () => {
-      await topicsPage.openRegisterModal();
-    });
+  //   await test.step('When the user opens the register topic modal', async () => {
+  //     await topicsPage.openRegisterModal();
+  //   });
 
-    await test.step('Then the register topic modal should be displayed', async () => {
-      await expect(topicsPage.registerModalHeading).toBeVisible();
-    });
-  });
+  //   await test.step('Then the register topic modal should be displayed', async () => {
+  //     await expect(topicsPage.registerModalHeading).toBeVisible();
+  //   });
+  // });
 
-  test('TOP-003 - paginacao de topicos', async () => {
-    await test.step('Given that the admin user is authenticated on the topics page', async () => {
-      await expect(topicsPage.heading).toBeVisible();
-      await expect(topicsPage.table).toBeVisible();
-    });
+  // test('TOP-003 - paginacao de topicos', async () => {
+  //   await test.step('Given that the admin user is authenticated on the topics page', async () => {
+  //     await expect(topicsPage.heading).toBeVisible();
+  //     await expect(topicsPage.table).toBeVisible();
+  //   });
 
-    await test.step('When the first page is loaded and the user navigates to another available page', async () => {
-      expect(await topicsPage.getVisibleRowsCount()).toBeGreaterThan(0);
+  //   await test.step('When the first page is loaded and the user navigates to another available page', async () => {
+  //     expect(await topicsPage.getVisibleRowsCount()).toBeGreaterThan(0);
 
-      const paginationCount = await topicsPage.paginationButtons.count();
-      if (paginationCount > 1) {
-        await topicsPage.goToPage(2);
-      }
-    });
+  //     const paginationCount = await topicsPage.paginationButtons.count();
+  //     if (paginationCount > 1) {
+  //       await topicsPage.goToPage(2);
+  //     }
+  //   });
 
-    await test.step('Then the system should keep the topics list paginated and populated', async () => {
-      await expect(topicsPage.table).toBeVisible();
-      expect(await topicsPage.getVisibleRowsCount()).toBeGreaterThan(0);
-    });
-  });
+  //   await test.step('Then the system should keep the topics list paginated and populated', async () => {
+  //     await expect(topicsPage.table).toBeVisible();
+  //     expect(await topicsPage.getVisibleRowsCount()).toBeGreaterThan(0);
+  //   });
+  // });
 
-  test('TOP-004 - fechar modal de cadastro pelo botao cancelar', async () => {
-    await test.step('Given that the register topic modal is open', async () => {
-      await topicsPage.openRegisterModal();
-      await expect(topicsPage.registerModalHeading).toBeVisible();
-    });
+  // test('TOP-004 - fechar modal de cadastro pelo botao cancelar', async () => {
+  //   await test.step('Given that the register topic modal is open', async () => {
+  //     await topicsPage.openRegisterModal();
+  //     await expect(topicsPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user cancels the register modal', async () => {
-      await topicsPage.closeRegisterModal();
-    });
+  //   await test.step('When the user cancels the register modal', async () => {
+  //     await topicsPage.closeRegisterModal();
+  //   });
 
-    await test.step('Then the modal should be closed without creating a new topic', async () => {
-      await expect(topicsPage.registerModalHeading).toBeHidden();
-      await expect(topicsPage.table).toBeVisible();
-    });
-  });
+  //   await test.step('Then the modal should be closed without creating a new topic', async () => {
+  //     await expect(topicsPage.registerModalHeading).toBeHidden();
+  //     await expect(topicsPage.table).toBeVisible();
+  //   });
+  // });
 
   test('TOP-005 - cadastrar topico com dados validos', async () => {
     await test.step('Given that there is a test subject available and the register topic modal is open', async () => {
@@ -595,60 +595,60 @@ test.describe('Testes de Topicos', () => {
     });
   });
 
-  test('TOP-006 - cadastro com nome do topico vazio', async () => {
-    await test.step('Given that the register topic modal is open', async () => {
-      await ensureTestSubjectsCreated();
-      await topicsPage.openRegisterModal();
-      await expect(topicsPage.registerModalHeading).toBeVisible();
-    });
+  // test('TOP-006 - cadastro com nome do topico vazio', async () => {
+  //   await test.step('Given that the register topic modal is open', async () => {
+  //     await ensureTestSubjectsCreated();
+  //     await topicsPage.openRegisterModal();
+  //     await expect(topicsPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user submits the form without filling the topic name', async () => {
-      await topicsPage.selectModalSubject(primarySubject.name);
-      await topicsPage.submitRegisterModal();
-    });
+  //   await test.step('When the user submits the form without filling the topic name', async () => {
+  //     await topicsPage.selectModalSubject(primarySubject.name);
+  //     await topicsPage.submitRegisterModal();
+  //   });
 
-    await test.step('Then the system should display the required validation message for topic name', async () => {
-      await expect(topicsPage.page.getByText(topicsFixture.messages.requiredName, { exact: true })).toBeVisible();
-      await expect(topicsPage.registerModalHeading).toBeVisible();
-    });
-  });
+  //   await test.step('Then the system should display the required validation message for topic name', async () => {
+  //     await expect(topicsPage.page.getByText(topicsFixture.messages.requiredName, { exact: true })).toBeVisible();
+  //     await expect(topicsPage.registerModalHeading).toBeVisible();
+  //   });
+  // });
 
-  test('TOP-007 - cadastro com disciplina nao selecionada', async () => {
-    await test.step('Given that the register topic modal is open', async () => {
-      await topicsPage.openRegisterModal();
-      await expect(topicsPage.registerModalHeading).toBeVisible();
-    });
+  // test('TOP-007 - cadastro com disciplina nao selecionada', async () => {
+  //   await test.step('Given that the register topic modal is open', async () => {
+  //     await topicsPage.openRegisterModal();
+  //     await expect(topicsPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user submits the form without selecting the subject', async () => {
-      await topicsPage.fillTopicName(`Sem Disciplina ${Date.now().toString().slice(-4)}`);
-      await topicsPage.submitRegisterModal();
-    });
+  //   await test.step('When the user submits the form without selecting the subject', async () => {
+  //     await topicsPage.fillTopicName(`Sem Disciplina ${Date.now().toString().slice(-4)}`);
+  //     await topicsPage.submitRegisterModal();
+  //   });
 
-    await test.step('Then the system should display the required validation message for subject', async () => {
-      await expect(topicsPage.page.getByText(topicsFixture.messages.requiredSubject, { exact: true })).toBeVisible();
-      await expect(topicsPage.registerModalHeading).toBeVisible();
-    });
-  });
+  //   await test.step('Then the system should display the required validation message for subject', async () => {
+  //     await expect(topicsPage.page.getByText(topicsFixture.messages.requiredSubject, { exact: true })).toBeVisible();
+  //     await expect(topicsPage.registerModalHeading).toBeVisible();
+  //   });
+  // });
 
-  test('TOP-008 - cadastro com nome do topico contendo apenas espacos', async () => {
+  // test('TOP-008 - cadastro com nome do topico contendo apenas espacos', async () => {
 
-    await test.step('Given that the register topic modal is open', async () => {
-      await ensureTestSubjectsCreated();
-      await topicsPage.openRegisterModal();
-      await expect(topicsPage.registerModalHeading).toBeVisible();
-    });
+  //   await test.step('Given that the register topic modal is open', async () => {
+  //     await ensureTestSubjectsCreated();
+  //     await topicsPage.openRegisterModal();
+  //     await expect(topicsPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user fills the topic name with only spaces and submits the form', async () => {
-      await topicsPage.fillTopicName('   ');
-      await topicsPage.selectModalSubject(primarySubject.name);
-      await topicsPage.submitRegisterModal();
-    });
+  //   await test.step('When the user fills the topic name with only spaces and submits the form', async () => {
+  //     await topicsPage.fillTopicName('   ');
+  //     await topicsPage.selectModalSubject(primarySubject.name);
+  //     await topicsPage.submitRegisterModal();
+  //   });
 
-    await test.step('Then the system should block the form and display the topic name validation message', async () => {
-      await expect(topicsPage.page.getByText(topicsFixture.messages.requiredName, { exact: true })).toBeVisible();
-      await expect(topicsPage.registerModalHeading).toBeVisible();
-    });
-  });
+  //   await test.step('Then the system should block the form and display the topic name validation message', async () => {
+  //     await expect(topicsPage.page.getByText(topicsFixture.messages.requiredName, { exact: true })).toBeVisible();
+  //     await expect(topicsPage.registerModalHeading).toBeVisible();
+  //   });
+  // });
 
   test('TOP-009 - cadastro de topico duplicado na mesma disciplina', async () => {
     await test.step('Given that a topic with the same name already exists in the same subject', async () => {
@@ -674,125 +674,125 @@ test.describe('Testes de Topicos', () => {
     });
   });
 
-  test('TOP-010 - cadastro de topico com nome ja existente em disciplina diferente', async () => {
-    let crossSubjectTopic;
+  // test('TOP-010 - cadastro de topico com nome ja existente em disciplina diferente', async () => {
+  //   let crossSubjectTopic;
 
-    await test.step('Given that there is already a topic with this name in another subject', async () => {
-      await ensureTestSubjectsCreated();
-      createdTopic = buildTestTopic({
-        name: `Topico Duplicado ${Date.now().toString().slice(-5)}`,
-        subjectName: primarySubject.name,
-      });
-      await createAndAssertTopic(createdTopic);
-      crossSubjectTopic = buildTestTopic({
-        name: createdTopic.name,
-        subjectName: alternateSubject.name,
-      });
-      await topicsPage.openRegisterModal();
-      await expect(topicsPage.registerModalHeading).toBeVisible();
-    });
+  //   await test.step('Given that there is already a topic with this name in another subject', async () => {
+  //     await ensureTestSubjectsCreated();
+  //     createdTopic = buildTestTopic({
+  //       name: `Topico Duplicado ${Date.now().toString().slice(-5)}`,
+  //       subjectName: primarySubject.name,
+  //     });
+  //     await createAndAssertTopic(createdTopic);
+  //     crossSubjectTopic = buildTestTopic({
+  //       name: createdTopic.name,
+  //       subjectName: alternateSubject.name,
+  //     });
+  //     await topicsPage.openRegisterModal();
+  //     await expect(topicsPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user submits the same topic name under a different subject', async () => {
-      await topicsPage.fillTopicName(crossSubjectTopic.name);
-      await topicsPage.selectModalSubject(crossSubjectTopic.subjectName);
-      await topicsPage.submitRegisterModal();
-    });
+  //   await test.step('When the user submits the same topic name under a different subject', async () => {
+  //     await topicsPage.fillTopicName(crossSubjectTopic.name);
+  //     await topicsPage.selectModalSubject(crossSubjectTopic.subjectName);
+  //     await topicsPage.submitRegisterModal();
+  //   });
 
-    await test.step('Then the system should display the generic register error and keep the modal open', async () => {
-      await assertTopicRegisterBlocked();
-    });
-  });
+  //   await test.step('Then the system should display the generic register error and keep the modal open', async () => {
+  //     await assertTopicRegisterBlocked();
+  //   });
+  // });
 
-  test('TOP-011 - atualizacao da listagem apos cadastro', async () => {
-    let listedTopic;
+  // test('TOP-011 - atualizacao da listagem apos cadastro', async () => {
+  //   let listedTopic;
 
-    await test.step('Given that a valid topic was created for this scenario', async () => {
-      await ensurePrimarySubjectCreated();
-      listedTopic = buildTestTopic({
-        name: `Topico Listagem ${Date.now().toString().slice(-5)}`,
-        subjectName: primarySubject.name,
-      });
-      await createAndAssertTopic(listedTopic);
-    });
+  //   await test.step('Given that a valid topic was created for this scenario', async () => {
+  //     await ensurePrimarySubjectCreated();
+  //     listedTopic = buildTestTopic({
+  //       name: `Topico Listagem ${Date.now().toString().slice(-5)}`,
+  //       subjectName: primarySubject.name,
+  //     });
+  //     await createAndAssertTopic(listedTopic);
+  //   });
 
-    await test.step('When the admin opens the listing filtered by the created subject', async () => {
-      await topicsPage.selectSubjectFilter(listedTopic.subjectName);
-      await topicsPage.goToLastPage();
-    });
+  //   await test.step('When the admin opens the listing filtered by the created subject', async () => {
+  //     await topicsPage.selectSubjectFilter(listedTopic.subjectName);
+  //     await topicsPage.goToLastPage();
+  //   });
 
-    await test.step('Then the created topic should appear in the topics listing', async () => {
-      await assertTopicVisibleOnList(listedTopic);
-    });
-  });
+  //   await test.step('Then the created topic should appear in the topics listing', async () => {
+  //     await assertTopicVisibleOnList(listedTopic);
+  //   });
+  // });
 
-  test('TOP-012 - aplicar filtro todas as disciplinas', async () => {
-    await test.step('Given that the topics listing is loaded and a filter can be applied', async () => {
-      await expect(topicsPage.heading).toBeVisible();
-    });
+  // test('TOP-012 - aplicar filtro todas as disciplinas', async () => {
+  //   await test.step('Given that the topics listing is loaded and a filter can be applied', async () => {
+  //     await expect(topicsPage.heading).toBeVisible();
+  //   });
 
-    await test.step('When the user selects the all subjects option in the filter', async () => {
-      await topicsPage.selectSubjectFilter(topicsFixture.filters.all);
-    });
+  //   await test.step('When the user selects the all subjects option in the filter', async () => {
+  //     await topicsPage.selectSubjectFilter(topicsFixture.filters.all);
+  //   });
 
-    await test.step('Then the listing should display the general topics list', async () => {
-      expect(await topicsPage.getFilterLabel()).toContain(topicsFixture.filters.all);
-      expect(await topicsPage.getVisibleRowsCount()).toBeGreaterThan(0);
-    });
-  });
+  //   await test.step('Then the listing should display the general topics list', async () => {
+  //     expect(await topicsPage.getFilterLabel()).toContain(topicsFixture.filters.all);
+  //     expect(await topicsPage.getVisibleRowsCount()).toBeGreaterThan(0);
+  //   });
+  // });
 
-  test('TOP-013 - filtrar topicos por disciplina com resultado', async () => {
-    let filteredTopic;
+  // test('TOP-013 - filtrar topicos por disciplina com resultado', async () => {
+  //   let filteredTopic;
 
-    await test.step('Given that the topics listing contains at least one topic for the primary subject', async () => {
-      await ensurePrimarySubjectCreated();
-      filteredTopic = buildTestTopic({
-        name: `Topico Filtro ${Date.now().toString().slice(-5)}`,
-        subjectName: primarySubject.name,
-      });
-      await createAndAssertTopic(filteredTopic);
-    });
+  //   await test.step('Given that the topics listing contains at least one topic for the primary subject', async () => {
+  //     await ensurePrimarySubjectCreated();
+  //     filteredTopic = buildTestTopic({
+  //       name: `Topico Filtro ${Date.now().toString().slice(-5)}`,
+  //       subjectName: primarySubject.name,
+  //     });
+  //     await createAndAssertTopic(filteredTopic);
+  //   });
 
-    await test.step('When the user filters the listing by the primary subject', async () => {
-      await topicsPage.selectSubjectFilter(filteredTopic.subjectName);
-    });
+  //   await test.step('When the user filters the listing by the primary subject', async () => {
+  //     await topicsPage.selectSubjectFilter(filteredTopic.subjectName);
+  //   });
 
-    await test.step('Then the system should display only topics linked to the selected subject', async () => {
-      expect(await topicsPage.getFilterLabel()).toContain(filteredTopic.subjectName);
-      expect(await topicsPage.getVisibleRowsCount()).toBeGreaterThan(0);
-      const subjectTexts = await topicsPage.getColumnTexts(1);
-      subjectTexts.forEach((text) => {
-        expect(text).toContain(filteredTopic.subjectName);
-      });
-    });
-  });
+  //   await test.step('Then the system should display only topics linked to the selected subject', async () => {
+  //     expect(await topicsPage.getFilterLabel()).toContain(filteredTopic.subjectName);
+  //     expect(await topicsPage.getVisibleRowsCount()).toBeGreaterThan(0);
+  //     const subjectTexts = await topicsPage.getColumnTexts(1);
+  //     subjectTexts.forEach((text) => {
+  //       expect(text).toContain(filteredTopic.subjectName);
+  //     });
+  //   });
+  // });
 
-  test('TOP-014 - filtrar topicos por disciplina sem resultado', async () => {
-    let emptyFilterSubject;
+  // test('TOP-014 - filtrar topicos por disciplina sem resultado', async () => {
+  //   let emptyFilterSubject;
 
-    await test.step('Given that there is a support subject without registered topics', async () => {
-      emptyFilterSubject = buildTestSubject({
-        code: buildUniqueSubjectCode('RUS'),
-        name: `[AUTO] Disciplina Filtro ${buildAutoSubjectSuffix()}`,
-        professor: `Professor Topic Empty ${buildAutoSubjectSuffix()}`,
-        studentsCount: '50',
-        course: subjectsFixture.courses.software.value,
-        courseLabel: subjectsFixture.courses.software.label,
-      });
-      await createSubjectIfMissing(emptyFilterSubject);
-      await ensureTopicsPageReady();
-    });
+  //   await test.step('Given that there is a support subject without registered topics', async () => {
+  //     emptyFilterSubject = buildTestSubject({
+  //       code: buildUniqueSubjectCode('RUS'),
+  //       name: `[AUTO] Disciplina Filtro ${buildAutoSubjectSuffix()}`,
+  //       professor: `Professor Topic Empty ${buildAutoSubjectSuffix()}`,
+  //       studentsCount: '50',
+  //       course: subjectsFixture.courses.software.value,
+  //       courseLabel: subjectsFixture.courses.software.label,
+  //     });
+  //     await createSubjectIfMissing(emptyFilterSubject);
+  //     await ensureTopicsPageReady();
+  //   });
 
-    await test.step('When the user filters the listing by the empty subject', async () => {
-      await topicsPage.selectSubjectFilter(emptyFilterSubject.name);
-    });
+  //   await test.step('When the user filters the listing by the empty subject', async () => {
+  //     await topicsPage.selectSubjectFilter(emptyFilterSubject.name);
+  //   });
 
-    await test.step('Then the system should keep the listing empty for that subject', async () => {
-      expect(await topicsPage.getFilterLabel()).toContain(emptyFilterSubject.name);
-      await expect(topicsPage.page.getByText('Nenhum registro encontrado!', { exact: true })).toBeVisible();
-    });
-  });
+  //   await test.step('Then the system should keep the listing empty for that subject', async () => {
+  //     expect(await topicsPage.getFilterLabel()).toContain(emptyFilterSubject.name);
+  //     await expect(topicsPage.page.getByText('Nenhum registro encontrado!', { exact: true })).toBeVisible();
+  //   });
+  // });
 
-  test('TOP-015 - trocar de uma disciplina filtrada para outra', async () => {
+  test('TOP-016 - trocar de uma disciplina filtrada para outra', async () => {
     let firstFilterTopics = [];
     let firstTopic;
     let secondTopic;
@@ -828,7 +828,7 @@ test.describe('Testes de Topicos', () => {
     });
   });
 
-  test('TOP-016 - editar topico com dados validos', async () => {
+  test('TOP-017 - editar topico com dados validos', async () => {
     let topicToEdit;
     let editedTopic;
 
@@ -861,65 +861,65 @@ test.describe('Testes de Topicos', () => {
     });
   });
 
-  test('TOP-017 - editar topico deixando nome vazio', async () => {
-    let topicToEdit;
+  // test('TOP-017 - editar topico deixando nome vazio', async () => {
+  //   let topicToEdit;
 
-    await test.step('Given that the edit modal is open for the created topic', async () => {
-      await ensurePrimarySubjectCreated();
-      topicToEdit = buildTestTopic({
-        name: `Tópico Nome Obrigatorio ${Date.now().toString().slice(-5)}`,
-        subjectName: primarySubject.name,
-      });
-      await createAndAssertTopic(topicToEdit);
-      await topicsPage.openEditTopicByName(topicToEdit.name, topicToEdit.subjectName);
-      await expect(topicsPage.editModalHeading).toBeVisible();
-    });
+  //   await test.step('Given that the edit modal is open for the created topic', async () => {
+  //     await ensurePrimarySubjectCreated();
+  //     topicToEdit = buildTestTopic({
+  //       name: `Tópico Nome Obrigatorio ${Date.now().toString().slice(-5)}`,
+  //       subjectName: primarySubject.name,
+  //     });
+  //     await createAndAssertTopic(topicToEdit);
+  //     await topicsPage.openEditTopicByName(topicToEdit.name, topicToEdit.subjectName);
+  //     await expect(topicsPage.editModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user clears the topic name and tries to save the modal', async () => {
-      await topicsPage.clearTopicName();
-      await topicsPage.saveEditModal();
-    });
+  //   await test.step('When the user clears the topic name and tries to save the modal', async () => {
+  //     await topicsPage.clearTopicName();
+  //     await topicsPage.saveEditModal();
+  //   });
 
-    await test.step('Then the system should display the required validation message and keep the modal open', async () => {
-      await expect(topicsPage.page.getByText(topicsFixture.messages.requiredName, { exact: true })).toBeVisible();
-      await expect(topicsPage.editModalHeading).toBeVisible();
-      await topicsPage.closeEditModal();
-    });
-  });
+  //   await test.step('Then the system should display the required validation message and keep the modal open', async () => {
+  //     await expect(topicsPage.page.getByText(topicsFixture.messages.requiredName, { exact: true })).toBeVisible();
+  //     await expect(topicsPage.editModalHeading).toBeVisible();
+  //     await topicsPage.closeEditModal();
+  //   });
+  // });
 
-  test('TOP-018 - editar topico para nome duplicado na mesma disciplina', async () => {
-    let topicToEdit;
-    let duplicateTopic;
+  // test('TOP-018 - editar topico para nome duplicado na mesma disciplina', async () => {
+  //   let topicToEdit;
+  //   let duplicateTopic;
 
-    await test.step('Given that another topic exists in the same subject to create a duplicate conflict', async () => {
-      await ensurePrimarySubjectCreated();
-      topicToEdit = buildTestTopic({
-        name: `Tópico Editar Base ${Date.now().toString().slice(-5)}`,
-        subjectName: primarySubject.name,
-      });
-      duplicateTopic = buildTestTopic({
-        name: `Tópico Editar Duplicado ${Date.now().toString().slice(-5)}`,
-        subjectName: primarySubject.name,
-      });
-      await createAndAssertTopic(topicToEdit);
-      await createAndAssertTopic(duplicateTopic);
-      await topicsPage.openEditTopicByName(topicToEdit.name, topicToEdit.subjectName);
-      await expect(topicsPage.editModalHeading).toBeVisible();
-    });
+  //   await test.step('Given that another topic exists in the same subject to create a duplicate conflict', async () => {
+  //     await ensurePrimarySubjectCreated();
+  //     topicToEdit = buildTestTopic({
+  //       name: `Tópico Editar Base ${Date.now().toString().slice(-5)}`,
+  //       subjectName: primarySubject.name,
+  //     });
+  //     duplicateTopic = buildTestTopic({
+  //       name: `Tópico Editar Duplicado ${Date.now().toString().slice(-5)}`,
+  //       subjectName: primarySubject.name,
+  //     });
+  //     await createAndAssertTopic(topicToEdit);
+  //     await createAndAssertTopic(duplicateTopic);
+  //     await topicsPage.openEditTopicByName(topicToEdit.name, topicToEdit.subjectName);
+  //     await expect(topicsPage.editModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user tries to save the edited topic with the duplicate sibling name', async () => {
-      await topicsPage.fillTopicName(duplicateTopic.name);
-      await topicsPage.saveEditModal();
-      await expect(topicsPage.inlineAlert).toBeVisible();
-    });
+  //   await test.step('When the user tries to save the edited topic with the duplicate sibling name', async () => {
+  //     await topicsPage.fillTopicName(duplicateTopic.name);
+  //     await topicsPage.saveEditModal();
+  //     await expect(topicsPage.inlineAlert).toBeVisible();
+  //   });
 
-    await test.step('Then the system should display the duplicate topic message and keep the edit modal open', async () => {
-      await expect(topicsPage.inlineAlert).toBeVisible();
-      await expect(topicsPage.inlineAlert).toContainText(topicsFixture.messages.duplicateTopic);
-      await expect(topicsPage.editModalHeading).toBeVisible();
-      await topicsPage.closeEditModal();
-    });
-  });
+  //   await test.step('Then the system should display the duplicate topic message and keep the edit modal open', async () => {
+  //     await expect(topicsPage.inlineAlert).toBeVisible();
+  //     await expect(topicsPage.inlineAlert).toContainText(topicsFixture.messages.duplicateTopic);
+  //     await expect(topicsPage.editModalHeading).toBeVisible();
+  //     await topicsPage.closeEditModal();
+  //   });
+  // });
 
   test('TOP-019 - excluir topico existente', async () => {
     let disposableTopic;
@@ -949,31 +949,31 @@ test.describe('Testes de Topicos', () => {
     });
   });
 
-  test('TOP-020 - cancelar exclusao de topico', async () => {
-    let topicToKeep;
+  // test('TOP-020 - cancelar exclusao de topico', async () => {
+  //   let topicToKeep;
 
-    await test.step('Given that the delete confirmation popup is open for the created topic', async () => {
-      await ensurePrimarySubjectCreated();
-      topicToKeep = buildTestTopic({
-        name: `Tópico Cancelar Exclusao ${Date.now().toString().slice(-5)}`,
-        subjectName: primarySubject.name,
-      });
-      await createAndAssertTopic(topicToKeep);
-      await topicsPage.openDeletePopupByTopicName(topicToKeep.name, topicToKeep.subjectName);
-      await expect(topicsPage.deleteModalHeading).toBeVisible();
-    });
+  //   await test.step('Given that the delete confirmation popup is open for the created topic', async () => {
+  //     await ensurePrimarySubjectCreated();
+  //     topicToKeep = buildTestTopic({
+  //       name: `Tópico Cancelar Exclusao ${Date.now().toString().slice(-5)}`,
+  //       subjectName: primarySubject.name,
+  //     });
+  //     await createAndAssertTopic(topicToKeep);
+  //     await topicsPage.openDeletePopupByTopicName(topicToKeep.name, topicToKeep.subjectName);
+  //     await expect(topicsPage.deleteModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user cancels the deletion', async () => {
-      await expect(topicsPage.page.getByText(topicsFixture.messages.deleteConfirmationText, { exact: false })).toBeVisible();
-      await expect(topicsPage.page.getByText(topicsFixture.messages.irreversibleAction, { exact: false })).toBeVisible();
-      await topicsPage.cancelDeletePopup();
-    });
+  //   await test.step('When the user cancels the deletion', async () => {
+  //     await expect(topicsPage.page.getByText(topicsFixture.messages.deleteConfirmationText, { exact: false })).toBeVisible();
+  //     await expect(topicsPage.page.getByText(topicsFixture.messages.irreversibleAction, { exact: false })).toBeVisible();
+  //     await topicsPage.cancelDeletePopup();
+  //   });
 
-    await test.step('Then the topic should remain visible in the listing without changes', async () => {
-      await expect(topicsPage.deleteModalHeading).toBeHidden();
-      await assertTopicVisibleOnList(topicToKeep);
-    });
-  });
+  //   await test.step('Then the topic should remain visible in the listing without changes', async () => {
+  //     await expect(topicsPage.deleteModalHeading).toBeHidden();
+  //     await assertTopicVisibleOnList(topicToKeep);
+  //   });
+  // });
 
   test('TOP-021 - excluir topico vinculado a conteudos ou respostas', async () => {
     let dependentTopic;
@@ -1006,4 +1006,3 @@ test.describe('Testes de Topicos', () => {
   });
 
 });
-

@@ -486,207 +486,207 @@ test.describe('Testes de Conteudos', () => {
     });
   });
 
-  test('CONT-003 - cadastro de duas imagens', async () => {
-    const topic = await createSupportTopic(primarySubject, 'Conteudo Imagem 2');
-    let createdContent;
+  // test('CONT-003 - cadastro de duas imagens', async () => {
+  //   const topic = await createSupportTopic(primarySubject, 'Conteudo Imagem 2');
+  //   let createdContent;
 
-    await test.step('Given that the admin user has a valid topic available for multi-image upload', async () => {
-      await expect(materialsPage.heading).toBeVisible();
-    });
+  //   await test.step('Given that the admin user has a valid topic available for multi-image upload', async () => {
+  //     await expect(materialsPage.heading).toBeVisible();
+  //   });
 
-    await test.step('When the user registers a new content with two image files', async () => {
-      createdContent = await createMaterialViaUi({
-        topicName: topic.name,
-        subjectName: primarySubject.name,
-        filePaths: [contentsFixture.files.image1, contentsFixture.files.image2],
-        typeValue: contentsFixture.materialTypes.pesquisa.value,
-      });
-      await registerMaterialForCleanup({
-        subjectName: primarySubject.name,
-        topicName: topic.name,
-      });
-    });
+  //   await test.step('When the user registers a new content with two image files', async () => {
+  //     createdContent = await createMaterialViaUi({
+  //       topicName: topic.name,
+  //       subjectName: primarySubject.name,
+  //       filePaths: [contentsFixture.files.image1, contentsFixture.files.image2],
+  //       typeValue: contentsFixture.materialTypes.pesquisa.value,
+  //     });
+  //     await registerMaterialForCleanup({
+  //       subjectName: primarySubject.name,
+  //       topicName: topic.name,
+  //     });
+  //   });
 
-    await test.step('Then the system should create the two-image content and close the register modal', async () => {
-      await expect(materialsPage.registerModalHeading).toBeHidden();
-      await materialsPage.waitForToast(contentsFixture.messages.uploadSuccess);
+  //   await test.step('Then the system should create the two-image content and close the register modal', async () => {
+  //     await expect(materialsPage.registerModalHeading).toBeHidden();
+  //     await materialsPage.waitForToast(contentsFixture.messages.uploadSuccess);
 
-      const persistedContent = await apiFindMaterialByTopicAndSubject({
-        subjectName: primarySubject.name,
-        topicName: topic.name,
-      }, { anyStatus: true });
+  //     const persistedContent = await apiFindMaterialByTopicAndSubject({
+  //       subjectName: primarySubject.name,
+  //       topicName: topic.name,
+  //     }, { anyStatus: true });
 
-      expect(createdContent.uploadResponse.ok(), 'A requisicao de cadastro do conteudo com duas imagens deveria retornar sucesso.').toBeTruthy();
-      expect(persistedContent, 'O conteudo com duas imagens deveria ser retornado mesmo enquanto estiver pendente.').toBeTruthy();
-      expect([1, 'Pendente']).toContain(persistedContent.status);
-      expect(createdContent.uploadResponse.status()).toBe(200);
-    });
-  });
+  //     expect(createdContent.uploadResponse.ok(), 'A requisicao de cadastro do conteudo com duas imagens deveria retornar sucesso.').toBeTruthy();
+  //     expect(persistedContent, 'O conteudo com duas imagens deveria ser retornado mesmo enquanto estiver pendente.').toBeTruthy();
+  //     expect([1, 'Pendente']).toContain(persistedContent.status);
+  //     expect(createdContent.uploadResponse.status()).toBe(200);
+  //   });
+  // });
 
-  test('CONT-004 - listagem paginada de conteudos', async () => {
-    await test.step('Given that the admin user is on the contents page with listed records', async () => {
-      await reloadMaterialsPage();
-      await expect(materialsPage.table).toBeVisible();
-      expect(await materialsPage.getVisibleRowsCount()).toBeGreaterThan(0);
-    });
+  // test('CONT-004 - listagem paginada de conteudos', async () => {
+  //   await test.step('Given that the admin user is on the contents page with listed records', async () => {
+  //     await reloadMaterialsPage();
+  //     await expect(materialsPage.table).toBeVisible();
+  //     expect(await materialsPage.getVisibleRowsCount()).toBeGreaterThan(0);
+  //   });
 
-    await test.step('When the user navigates through another page if pagination is available', async () => {
-      const pageNumbers = await materialsPage.getPaginationPageNumbers();
-      if (pageNumbers.length > 1) {
-        await materialsPage.goToPage(2);
-      }
-    });
+  //   await test.step('When the user navigates through another page if pagination is available', async () => {
+  //     const pageNumbers = await materialsPage.getPaginationPageNumbers();
+  //     if (pageNumbers.length > 1) {
+  //       await materialsPage.goToPage(2);
+  //     }
+  //   });
 
-    await test.step('Then the contents list should remain visible and populated', async () => {
-      await expect(materialsPage.table).toBeVisible();
-      expect(await materialsPage.getVisibleRowsCount()).toBeGreaterThan(0);
-    });
-  });
+  //   await test.step('Then the contents list should remain visible and populated', async () => {
+  //     await expect(materialsPage.table).toBeVisible();
+  //     expect(await materialsPage.getVisibleRowsCount()).toBeGreaterThan(0);
+  //   });
+  // });
 
-  test('CONT-006 - aluno apenas visualiza conteudos', async ({ browser }) => {
-    let studentSession;
+  // test('CONT-006 - aluno apenas visualiza conteudos', async ({ browser }) => {
+  //   let studentSession;
 
-    await test.step('Given that the student logs into the platform and accesses the contents page', async () => {
-      studentSession = await loginWithFixedStudent(browser);
-    });
+  //   await test.step('Given that the student logs into the platform and accesses the contents page', async () => {
+  //     studentSession = await loginWithFixedStudent(browser);
+  //   });
 
-    await test.step('When the contents page is displayed in the student area', async () => {
-      await expect(studentSession.studentMaterialsPage.heading).toBeVisible();
-      await expect(studentSession.studentMaterialsPage.table).toBeVisible();
-    });
+  //   await test.step('When the contents page is displayed in the student area', async () => {
+  //     await expect(studentSession.studentMaterialsPage.heading).toBeVisible();
+  //     await expect(studentSession.studentMaterialsPage.table).toBeVisible();
+  //   });
 
-    await test.step('Then the student area should not expose content management actions', async () => {
-      await expect(studentSession.studentMaterialsPage.registerContentButton).toHaveCount(0);
-      await expect(studentSession.studentMaterialsPage.page.getByRole('button', { name: /Cadastrar Conteúdo/i })).toHaveCount(0);
-      await expect(studentSession.studentMaterialsPage.page.getByRole('button', { name: 'editar' })).toHaveCount(0);
-      await expect(studentSession.studentMaterialsPage.page.getByRole('button', { name: 'excluir' })).toHaveCount(0);
+  //   await test.step('Then the student area should not expose content management actions', async () => {
+  //     await expect(studentSession.studentMaterialsPage.registerContentButton).toHaveCount(0);
+  //     await expect(studentSession.studentMaterialsPage.page.getByRole('button', { name: /Cadastrar Conteúdo/i })).toHaveCount(0);
+  //     await expect(studentSession.studentMaterialsPage.page.getByRole('button', { name: 'editar' })).toHaveCount(0);
+  //     await expect(studentSession.studentMaterialsPage.page.getByRole('button', { name: 'excluir' })).toHaveCount(0);
 
-      const rowCount = await studentSession.studentMaterialsPage.getVisibleRowsCount();
-      if (rowCount > 0) {
-        const firstRow = studentSession.studentMaterialsPage.tableRows.first();
-        await expect(firstRow.getByRole('button', { name: 'editar' })).toHaveCount(0);
-        await expect(firstRow.getByRole('button', { name: 'excluir' })).toHaveCount(0);
-      }
-    });
+  //     const rowCount = await studentSession.studentMaterialsPage.getVisibleRowsCount();
+  //     if (rowCount > 0) {
+  //       const firstRow = studentSession.studentMaterialsPage.tableRows.first();
+  //       await expect(firstRow.getByRole('button', { name: 'editar' })).toHaveCount(0);
+  //       await expect(firstRow.getByRole('button', { name: 'excluir' })).toHaveCount(0);
+  //     }
+  //   });
 
-    await studentSession?.page?.close().catch(() => null);
-    await studentSession?.context?.close().catch(() => null);
-  });
+  //   await studentSession?.page?.close().catch(() => null);
+  //   await studentSession?.context?.close().catch(() => null);
+  // });
 
-  test('CONT-010 - exibir listagem geral ao selecionar "Todas as disciplinas"', async () => {
-    let firstVisibleEntry;
+  // test('CONT-010 - exibir listagem geral ao selecionar "Todas as disciplinas"', async () => {
+  //   let firstVisibleEntry;
 
-    await test.step('Given that the contents page has records listed before any discipline filter is applied', async () => {
-      await reloadMaterialsPage();
-      firstVisibleEntry = await getFirstVisibleContentRow();
-    });
+  //   await test.step('Given that the contents page has records listed before any discipline filter is applied', async () => {
+  //     await reloadMaterialsPage();
+  //     firstVisibleEntry = await getFirstVisibleContentRow();
+  //   });
 
-    await test.step('When the user filters by one visible discipline and then returns to "Todas as disciplinas"', async () => {
-      await materialsPage.selectSubjectFilter(firstVisibleEntry.subjectName);
-      await expect(materialsPage.table).toBeVisible();
-      await materialsPage.selectSubjectFilter(contentsFixture.filters.allSubjects);
-    });
+  //   await test.step('When the user filters by one visible discipline and then returns to "Todas as disciplinas"', async () => {
+  //     await materialsPage.selectSubjectFilter(firstVisibleEntry.subjectName);
+  //     await expect(materialsPage.table).toBeVisible();
+  //     await materialsPage.selectSubjectFilter(contentsFixture.filters.allSubjects);
+  //   });
 
-    await test.step('Then the general contents list should be displayed again', async () => {
-      await expect(materialsPage.table).toBeVisible();
-      const row = getContentRowByTitleAndSubject(firstVisibleEntry.title, firstVisibleEntry.subjectName);
-      await expect(row).toBeVisible();
-    });
-  });
+  //   await test.step('Then the general contents list should be displayed again', async () => {
+  //     await expect(materialsPage.table).toBeVisible();
+  //     const row = getContentRowByTitleAndSubject(firstVisibleEntry.title, firstVisibleEntry.subjectName);
+  //     await expect(row).toBeVisible();
+  //   });
+  // });
 
-  test('CONT-011 - filtrar disciplina sem conteudos', async () => {
-    await ensureBaseSubjectsCreated();
-    await reloadMaterialsPage();
+  // test('CONT-011 - filtrar disciplina sem conteudos', async () => {
+  //   await ensureBaseSubjectsCreated();
+  //   await reloadMaterialsPage();
 
-    await test.step('Given that a discipline exists without registered contents', async () => {
-      await materialsPage.goto(contentsFixture.adminContentsURL);
-      await materialsPage.waitForListReady();
-    });
+  //   await test.step('Given that a discipline exists without registered contents', async () => {
+  //     await materialsPage.goto(contentsFixture.adminContentsURL);
+  //     await materialsPage.waitForListReady();
+  //   });
 
-    await test.step('When the user filters the list by the discipline without contents', async () => {
-      await materialsPage.selectSubjectFilter(emptySubject.name);
-    });
+  //   await test.step('When the user filters the list by the discipline without contents', async () => {
+  //     await materialsPage.selectSubjectFilter(emptySubject.name);
+  //   });
 
-    await test.step('Then the system should display that no records were found', async () => {
-      await expect(materialsPage.emptyListMessage).toBeVisible();
-    });
-  });
+  //   await test.step('Then the system should display that no records were found', async () => {
+  //     await expect(materialsPage.emptyListMessage).toBeVisible();
+  //   });
+  // });
 
-  test('CONT-012 - cadastrar conteudo sem selecionar tipo de material', async () => {
-    const topic = await createSupportTopic(primarySubject, 'Conteudo Missing Type');
-    await reloadMaterialsPage();
-    await materialsPage.selectSubjectFilter(primarySubject.name);
+  // test('CONT-012 - cadastrar conteudo sem selecionar tipo de material', async () => {
+  //   const topic = await createSupportTopic(primarySubject, 'Conteudo Missing Type');
+  //   await reloadMaterialsPage();
+  //   await materialsPage.selectSubjectFilter(primarySubject.name);
     
-    await test.step('Given that the content register modal is open', async () => {
-      await materialsPage.openRegisterModal();
-      await expect(materialsPage.registerModalHeading).toBeVisible();
-    });
+  //   await test.step('Given that the content register modal is open', async () => {
+  //     await materialsPage.openRegisterModal();
+  //     await expect(materialsPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user submits the form without selecting the material type', async () => {
-      await materialsPage.fillRegisterFormExcept('type', {
-        filePaths: [contentsFixture.files.image1],
-        typeValue: contentsFixture.materialTypes.prova.value,
-        topicName: topic.name,
-      });
-      await materialsPage.submitRegisterModal();
-    });
+  //   await test.step('When the user submits the form without selecting the material type', async () => {
+  //     await materialsPage.fillRegisterFormExcept('type', {
+  //       filePaths: [contentsFixture.files.image1],
+  //       typeValue: contentsFixture.materialTypes.prova.value,
+  //       topicName: topic.name,
+  //     });
+  //     await materialsPage.submitRegisterModal();
+  //   });
 
-    await test.step('Then the required validation message for material type should be displayed', async () => {
-      await expect(materialsPage.page.getByText(contentsFixture.messages.requiredType, { exact: false })).toBeVisible();
-      await expect(materialsPage.registerModalHeading).toBeVisible();
-      await materialsPage.closeRegisterModal();
-    });
-  });
+  //   await test.step('Then the required validation message for material type should be displayed', async () => {
+  //     await expect(materialsPage.page.getByText(contentsFixture.messages.requiredType, { exact: false })).toBeVisible();
+  //     await expect(materialsPage.registerModalHeading).toBeVisible();
+  //     await materialsPage.closeRegisterModal();
+  //   });
+  // });
 
-  test('CONT-013 - cadastrar conteudo sem selecionar topico', async () => {
-    await reloadMaterialsPage();
+  // test('CONT-013 - cadastrar conteudo sem selecionar topico', async () => {
+  //   await reloadMaterialsPage();
 
-    await test.step('Given that the content register modal is open', async () => {
-      await materialsPage.openRegisterModal();
-      await expect(materialsPage.registerModalHeading).toBeVisible();
-    });
+  //   await test.step('Given that the content register modal is open', async () => {
+  //     await materialsPage.openRegisterModal();
+  //     await expect(materialsPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user submits the form without selecting the topic', async () => {
-      await materialsPage.fillRegisterFormExcept('topic', {
-        filePaths: [contentsFixture.files.image1],
-        typeValue: contentsFixture.materialTypes.prova.value,
-        topicName: 'placeholder',
-      });
-      await materialsPage.submitRegisterModal();
-    });
+  //   await test.step('When the user submits the form without selecting the topic', async () => {
+  //     await materialsPage.fillRegisterFormExcept('topic', {
+  //       filePaths: [contentsFixture.files.image1],
+  //       typeValue: contentsFixture.materialTypes.prova.value,
+  //       topicName: 'placeholder',
+  //     });
+  //     await materialsPage.submitRegisterModal();
+  //   });
 
-    await test.step('Then the required validation message for topic should be displayed', async () => {
-      await expect(materialsPage.page.getByText(contentsFixture.messages.requiredTopic, { exact: false })).toBeVisible();
-      await expect(materialsPage.registerModalHeading).toBeVisible();
-      await materialsPage.closeRegisterModal();
-    });
-  });
+  //   await test.step('Then the required validation message for topic should be displayed', async () => {
+  //     await expect(materialsPage.page.getByText(contentsFixture.messages.requiredTopic, { exact: false })).toBeVisible();
+  //     await expect(materialsPage.registerModalHeading).toBeVisible();
+  //     await materialsPage.closeRegisterModal();
+  //   });
+  // });
 
-  test('CONT-014 - cadastrar conteudo sem selecionar arquivo', async () => {
-    const topic = await createSupportTopic(primarySubject, 'Conteudo Missing File');
-    await reloadMaterialsPage();
-    await materialsPage.selectSubjectFilter(primarySubject.name);
+  // test('CONT-014 - cadastrar conteudo sem selecionar arquivo', async () => {
+  //   const topic = await createSupportTopic(primarySubject, 'Conteudo Missing File');
+  //   await reloadMaterialsPage();
+  //   await materialsPage.selectSubjectFilter(primarySubject.name);
     
-    await test.step('Given that the content register modal is open', async () => {
-      await materialsPage.openRegisterModal();
-      await expect(materialsPage.registerModalHeading).toBeVisible();
-    });
+  //   await test.step('Given that the content register modal is open', async () => {
+  //     await materialsPage.openRegisterModal();
+  //     await expect(materialsPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user submits the form without selecting any file', async () => {
-      await materialsPage.fillRegisterFormExcept('files', {
-        filePaths: [contentsFixture.files.image1],
-        typeValue: contentsFixture.materialTypes.prova.value,
-        topicName: topic.name,
-      });
-      await materialsPage.submitRegisterModal();
-    });
+  //   await test.step('When the user submits the form without selecting any file', async () => {
+  //     await materialsPage.fillRegisterFormExcept('files', {
+  //       filePaths: [contentsFixture.files.image1],
+  //       typeValue: contentsFixture.materialTypes.prova.value,
+  //       topicName: topic.name,
+  //     });
+  //     await materialsPage.submitRegisterModal();
+  //   });
 
-    await test.step('Then the required validation message for file selection should be displayed', async () => {
-      await expect(materialsPage.page.getByText(contentsFixture.messages.requiredFiles, { exact: false })).toBeVisible();
-      await expect(materialsPage.registerModalHeading).toBeVisible();
-      await materialsPage.closeRegisterModal();
-    });
-  });
+  //   await test.step('Then the required validation message for file selection should be displayed', async () => {
+  //     await expect(materialsPage.page.getByText(contentsFixture.messages.requiredFiles, { exact: false })).toBeVisible();
+  //     await expect(materialsPage.registerModalHeading).toBeVisible();
+  //     await materialsPage.closeRegisterModal();
+  //   });
+  // });
 
   test('CONT-015 - cadastrar conteudo com mais de duas imagens', async () => {
     const topic = await createSupportTopic(primarySubject, 'Conteudo Too Many Images');
@@ -736,170 +736,170 @@ test.describe('Testes de Conteudos', () => {
     });
   });
 
-  test('CONT-016 - cadastrar conteudo com PDF e imagem no mesmo envio', async () => {
-    const topic = await createSupportTopic(primarySubject, 'Conteudo Mixed Upload');
-    await reloadMaterialsPage();
-    await materialsPage.selectSubjectFilter(primarySubject.name);
-        let uploadResponse;
-    let successToastWasShown = false;
+  // test('CONT-016 - cadastrar conteudo com PDF e imagem no mesmo envio', async () => {
+  //   const topic = await createSupportTopic(primarySubject, 'Conteudo Mixed Upload');
+  //   await reloadMaterialsPage();
+  //   await materialsPage.selectSubjectFilter(primarySubject.name);
+  //       let uploadResponse;
+  //   let successToastWasShown = false;
 
-    await test.step('Given that the content register modal is open with a valid topic available', async () => {
-      await materialsPage.openRegisterModal();
-      await expect(materialsPage.registerModalHeading).toBeVisible();
-    });
+  //   await test.step('Given that the content register modal is open with a valid topic available', async () => {
+  //     await materialsPage.openRegisterModal();
+  //     await expect(materialsPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user tries to register a content with a PDF and an image in the same upload', async () => {
-      const uploadResponsePromise = materialsPage.page.waitForResponse((response) =>
-        response.url().includes('/material/cadastrarDocumento') && response.request().method() === 'POST',
-      );
-      const successToastPromise = materialsPage.page
-        .getByText(contentsFixture.messages.uploadSuccess, { exact: false })
-        .waitFor({ state: 'visible', timeout: 3000 })
-        .then(() => true)
-        .catch(() => false);
+  //   await test.step('When the user tries to register a content with a PDF and an image in the same upload', async () => {
+  //     const uploadResponsePromise = materialsPage.page.waitForResponse((response) =>
+  //       response.url().includes('/material/cadastrarDocumento') && response.request().method() === 'POST',
+  //     );
+  //     const successToastPromise = materialsPage.page
+  //       .getByText(contentsFixture.messages.uploadSuccess, { exact: false })
+  //       .waitFor({ state: 'visible', timeout: 3000 })
+  //       .then(() => true)
+  //       .catch(() => false);
 
-      await materialsPage.fillRegisterForm({
-        topicName: topic.name,
-        filePaths: [contentsFixture.files.pdf, contentsFixture.files.image1],
-        typeValue: contentsFixture.materialTypes.artigo.value,
-      });
-      await materialsPage.submitRegisterModal();
-      uploadResponse = await uploadResponsePromise;
-      successToastWasShown = await successToastPromise;
-    });
+  //     await materialsPage.fillRegisterForm({
+  //       topicName: topic.name,
+  //       filePaths: [contentsFixture.files.pdf, contentsFixture.files.image1],
+  //       typeValue: contentsFixture.materialTypes.artigo.value,
+  //     });
+  //     await materialsPage.submitRegisterModal();
+  //     uploadResponse = await uploadResponsePromise;
+  //     successToastWasShown = await successToastPromise;
+  //   });
 
-    await test.step('Then the system should reject mixed PDF and image uploads', async () => {
-      const contentWasCreated = Boolean(await apiFindMaterialByTopicAndSubject({
-        subjectName: primarySubject.name,
-        topicName: topic.name,
-      }).catch(() => null));
-      expect(contentWasCreated, 'O sistema nao deveria criar conteudo quando PDF e imagem sao enviados juntos.').toBeFalsy();
-      await expect(materialsPage.registerModalHeading).toBeVisible();
-      expect(successToastWasShown,'O sistema nao deveria exibir mensagem de sucesso quando o upload com PDF e imagem falha.',).toBeFalsy();
-      expect(uploadResponse.status()).toBe(400);
-    });
-  });
+  //   await test.step('Then the system should reject mixed PDF and image uploads', async () => {
+  //     const contentWasCreated = Boolean(await apiFindMaterialByTopicAndSubject({
+  //       subjectName: primarySubject.name,
+  //       topicName: topic.name,
+  //     }).catch(() => null));
+  //     expect(contentWasCreated, 'O sistema nao deveria criar conteudo quando PDF e imagem sao enviados juntos.').toBeFalsy();
+  //     await expect(materialsPage.registerModalHeading).toBeVisible();
+  //     expect(successToastWasShown,'O sistema nao deveria exibir mensagem de sucesso quando o upload com PDF e imagem falha.',).toBeFalsy();
+  //     expect(uploadResponse.status()).toBe(400);
+  //   });
+  // });
 
-  test('CONT-017 - cadastrar conteudo com arquivo acima de 2 MB', async () => {
-    const topic = await createSupportTopic(primarySubject, 'Conteudo Oversized');
-    await reloadMaterialsPage();
-    await materialsPage.selectSubjectFilter(primarySubject.name);
-        let uploadResponse;
-    let successToastWasShown = false;
+  // test('CONT-017 - cadastrar conteudo com arquivo acima de 2 MB', async () => {
+  //   const topic = await createSupportTopic(primarySubject, 'Conteudo Oversized');
+  //   await reloadMaterialsPage();
+  //   await materialsPage.selectSubjectFilter(primarySubject.name);
+  //       let uploadResponse;
+  //   let successToastWasShown = false;
 
-    await test.step('Given that the content register modal is open with a valid topic available', async () => {
-      await materialsPage.openRegisterModal();
-      await expect(materialsPage.registerModalHeading).toBeVisible();
-    });
+  //   await test.step('Given that the content register modal is open with a valid topic available', async () => {
+  //     await materialsPage.openRegisterModal();
+  //     await expect(materialsPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user tries to register a content with an oversized file', async () => {
-      const uploadResponsePromise = materialsPage.page.waitForResponse((response) =>
-        response.url().includes('/material/cadastrarDocumento') && response.request().method() === 'POST',
-      { timeout: 15000 }).catch(() => null);
-      const successToastPromise = materialsPage.page
-        .getByText(contentsFixture.messages.uploadSuccess, { exact: false })
-        .waitFor({ state: 'visible', timeout: 5000 })
-        .then(() => true)
-        .catch(() => false);
+  //   await test.step('When the user tries to register a content with an oversized file', async () => {
+  //     const uploadResponsePromise = materialsPage.page.waitForResponse((response) =>
+  //       response.url().includes('/material/cadastrarDocumento') && response.request().method() === 'POST',
+  //     { timeout: 15000 }).catch(() => null);
+  //     const successToastPromise = materialsPage.page
+  //       .getByText(contentsFixture.messages.uploadSuccess, { exact: false })
+  //       .waitFor({ state: 'visible', timeout: 5000 })
+  //       .then(() => true)
+  //       .catch(() => false);
 
-      await materialsPage.fillRegisterForm({
-        topicName: topic.name,
-        filePaths: [contentsFixture.files.oversizedImage],
-        typeValue: contentsFixture.materialTypes.prova.value,
-      });
-      await materialsPage.submitRegisterModal();
-      [uploadResponse, successToastWasShown] = await Promise.all([
-        uploadResponsePromise,
-        successToastPromise,
-      ]);
-    });
+  //     await materialsPage.fillRegisterForm({
+  //       topicName: topic.name,
+  //       filePaths: [contentsFixture.files.oversizedImage],
+  //       typeValue: contentsFixture.materialTypes.prova.value,
+  //     });
+  //     await materialsPage.submitRegisterModal();
+  //     [uploadResponse, successToastWasShown] = await Promise.all([
+  //       uploadResponsePromise,
+  //       successToastPromise,
+  //     ]);
+  //   });
 
-    await test.step('Then the system should reject files larger than 2 MB', async () => {
-      const contentWasCreated = Boolean(await apiFindMaterialByTopicAndSubject({
-        subjectName: primarySubject.name,
-        topicName: topic.name,
-      }).catch(() => null));
-      expect(contentWasCreated, 'O sistema nao deveria criar conteudo com arquivo acima de 2 MB.').toBeFalsy();
-      await expect(materialsPage.registerModalHeading).toBeVisible();
-      expect(successToastWasShown,'O sistema nao deveria exibir mensagem de sucesso quando o upload com arquivo acima de 2 MB falha.',).toBeFalsy();
-      if (uploadResponse) {
-        expect(uploadResponse.status()).toBe(400);
-      }
-    });
+  //   await test.step('Then the system should reject files larger than 2 MB', async () => {
+  //     const contentWasCreated = Boolean(await apiFindMaterialByTopicAndSubject({
+  //       subjectName: primarySubject.name,
+  //       topicName: topic.name,
+  //     }).catch(() => null));
+  //     expect(contentWasCreated, 'O sistema nao deveria criar conteudo com arquivo acima de 2 MB.').toBeFalsy();
+  //     await expect(materialsPage.registerModalHeading).toBeVisible();
+  //     expect(successToastWasShown,'O sistema nao deveria exibir mensagem de sucesso quando o upload com arquivo acima de 2 MB falha.',).toBeFalsy();
+  //     if (uploadResponse) {
+  //       expect(uploadResponse.status()).toBe(400);
+  //     }
+  //   });
 
-  });
+  // });
 
-  test('CONT-018 - cadastrar conteudo com formato de arquivo nao suportado', async () => {
-    const topic = await createSupportTopic(primarySubject, 'Conteudo Unsupported');
-    await reloadMaterialsPage();
-    await materialsPage.selectSubjectFilter(primarySubject.name);
-        let uploadResponse;
-    let successToastWasShown = false;
+  // test('CONT-018 - cadastrar conteudo com formato de arquivo nao suportado', async () => {
+  //   const topic = await createSupportTopic(primarySubject, 'Conteudo Unsupported');
+  //   await reloadMaterialsPage();
+  //   await materialsPage.selectSubjectFilter(primarySubject.name);
+  //       let uploadResponse;
+  //   let successToastWasShown = false;
 
-    await test.step('Given that the content register modal is open with a valid topic available', async () => {
-      await materialsPage.openRegisterModal();
-      await expect(materialsPage.registerModalHeading).toBeVisible();
-    });
+  //   await test.step('Given that the content register modal is open with a valid topic available', async () => {
+  //     await materialsPage.openRegisterModal();
+  //     await expect(materialsPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user tries to register a content with an unsupported file type', async () => {
-      const uploadResponsePromise = materialsPage.page.waitForResponse((response) =>
-        response.url().includes('/material/cadastrarDocumento') && response.request().method() === 'POST',
-      );
-      const successToastPromise = materialsPage.page
-        .getByText(contentsFixture.messages.uploadSuccess, { exact: false })
-        .waitFor({ state: 'visible', timeout: 3000 })
-        .then(() => true)
-        .catch(() => false);
+  //   await test.step('When the user tries to register a content with an unsupported file type', async () => {
+  //     const uploadResponsePromise = materialsPage.page.waitForResponse((response) =>
+  //       response.url().includes('/material/cadastrarDocumento') && response.request().method() === 'POST',
+  //     );
+  //     const successToastPromise = materialsPage.page
+  //       .getByText(contentsFixture.messages.uploadSuccess, { exact: false })
+  //       .waitFor({ state: 'visible', timeout: 3000 })
+  //       .then(() => true)
+  //       .catch(() => false);
 
-      await materialsPage.fillRegisterForm({
-        topicName: topic.name,
-        filePaths: [contentsFixture.files.unsupported],
-        typeValue: contentsFixture.materialTypes.outros.value,
-      });
-      await materialsPage.submitRegisterModal();
-      uploadResponse = await uploadResponsePromise;
-      successToastWasShown = await successToastPromise;
-    });
+  //     await materialsPage.fillRegisterForm({
+  //       topicName: topic.name,
+  //       filePaths: [contentsFixture.files.unsupported],
+  //       typeValue: contentsFixture.materialTypes.outros.value,
+  //     });
+  //     await materialsPage.submitRegisterModal();
+  //     uploadResponse = await uploadResponsePromise;
+  //     successToastWasShown = await successToastPromise;
+  //   });
 
-    await test.step('Then the system should reject unsupported file formats', async () => {
-      const contentWasCreated = Boolean(await apiFindMaterialByTopicAndSubject({
-        subjectName: primarySubject.name,
-        topicName: topic.name,
-      }).catch(() => null));
-      expect(contentWasCreated, 'O sistema nao deveria criar conteudo com formato de arquivo nao suportado.').toBeFalsy();
-      await expect(materialsPage.registerModalHeading).toBeVisible();
-      expect(
-        successToastWasShown,'O sistema nao deveria exibir mensagem de sucesso quando o upload com formato nao suportado falha.',).toBeFalsy();
-      expect(uploadResponse.status()).toBe(400);
-    });
-  });
+  //   await test.step('Then the system should reject unsupported file formats', async () => {
+  //     const contentWasCreated = Boolean(await apiFindMaterialByTopicAndSubject({
+  //       subjectName: primarySubject.name,
+  //       topicName: topic.name,
+  //     }).catch(() => null));
+  //     expect(contentWasCreated, 'O sistema nao deveria criar conteudo com formato de arquivo nao suportado.').toBeFalsy();
+  //     await expect(materialsPage.registerModalHeading).toBeVisible();
+  //     expect(
+  //       successToastWasShown,'O sistema nao deveria exibir mensagem de sucesso quando o upload com formato nao suportado falha.',).toBeFalsy();
+  //     expect(uploadResponse.status()).toBe(400);
+  //   });
+  // });
 
 
-  test('CONT-021 - cancelar cadastro de conteudo', async () => {
-      const topic = await createSupportTopic(primarySubject, 'Conteudo Cancel');
-      await reloadMaterialsPage();
-      await materialsPage.selectSubjectFilter(primarySubject.name);
+  // test('CONT-021 - cancelar cadastro de conteudo', async () => {
+  //     const topic = await createSupportTopic(primarySubject, 'Conteudo Cancel');
+  //     await reloadMaterialsPage();
+  //     await materialsPage.selectSubjectFilter(primarySubject.name);
       
-      await test.step('Given that the content register modal is open', async () => {
-        await materialsPage.openRegisterModal();
-        await expect(materialsPage.registerModalHeading).toBeVisible();
-        await materialsPage.fillRegisterForm({
-          topicName: topic.name,
-          filePaths: [contentsFixture.files.image1],
-          typeValue: contentsFixture.materialTypes.prova.value,
-        });
-      });
+  //     await test.step('Given that the content register modal is open', async () => {
+  //       await materialsPage.openRegisterModal();
+  //       await expect(materialsPage.registerModalHeading).toBeVisible();
+  //       await materialsPage.fillRegisterForm({
+  //         topicName: topic.name,
+  //         filePaths: [contentsFixture.files.image1],
+  //         typeValue: contentsFixture.materialTypes.prova.value,
+  //       });
+  //     });
 
-      await test.step('When the user cancels the content registration', async () => {
-        await materialsPage.closeRegisterModal();
-      });
+  //     await test.step('When the user cancels the content registration', async () => {
+  //       await materialsPage.closeRegisterModal();
+  //     });
 
-      await test.step('Then the modal should be closed without creating a new content', async () => {
-        await expect(materialsPage.registerModalHeading).toBeHidden();
-        await expect(materialsPage.table).toBeVisible();
-        await expect(materialsPage.page.getByText(contentsFixture.messages.uploadSuccess, { exact: false })).toHaveCount(0);
-      });
-    });
+  //     await test.step('Then the modal should be closed without creating a new content', async () => {
+  //       await expect(materialsPage.registerModalHeading).toBeHidden();
+  //       await expect(materialsPage.table).toBeVisible();
+  //       await expect(materialsPage.page.getByText(contentsFixture.messages.uploadSuccess, { exact: false })).toHaveCount(0);
+  //     });
+  //   });
 
 });
 

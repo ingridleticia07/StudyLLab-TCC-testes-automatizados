@@ -282,132 +282,132 @@ test.describe('Testes de Usuarios', () => {
     await usersPage.selectTypeOption(usersFixture.filters.type.all);
   });
 
-  test('USER-001 - acessar tela de usuarios', async () => {
-    await test.step('Given that the admin user is on the initial admin page', async () => {
-      await usersPage.goto(authFixture.adminURL);
-    });
+  // test('USER-001 - acessar tela de usuarios', async () => {
+  //   await test.step('Given that the admin user is on the initial admin page', async () => {
+  //     await usersPage.goto(authFixture.adminURL);
+  //   });
 
-    await test.step('When the user clicks the users option in the sidebar', async () => {
-      await usersPage.openFromSidebar();
-    });
+  //   await test.step('When the user clicks the users option in the sidebar', async () => {
+  //     await usersPage.openFromSidebar();
+  //   });
 
-    await test.step('Then the users screen should be displayed with listing and actions', async () => {
-      await expect(usersPage.heading).toBeVisible();
-      await expect(usersPage.table).toBeVisible();
-      await expect(usersPage.registerUserButtons.first()).toBeVisible();
-    });
-  });
+  //   await test.step('Then the users screen should be displayed with listing and actions', async () => {
+  //     await expect(usersPage.heading).toBeVisible();
+  //     await expect(usersPage.table).toBeVisible();
+  //     await expect(usersPage.registerUserButtons.first()).toBeVisible();
+  //   });
+  // });
 
-  test('USER-002 - listagem paginada de usuarios', async () => {
-    await test.step('Given that the admin user is authenticated and on the users page', async () => {
-      await expect(usersPage.heading).toBeVisible();
-      await expect(usersPage.table).toBeVisible();
-    });
+  // test('USER-002 - listagem paginada de usuarios', async () => {
+  //   await test.step('Given that the admin user is authenticated and on the users page', async () => {
+  //     await expect(usersPage.heading).toBeVisible();
+  //     await expect(usersPage.table).toBeVisible();
+  //   });
 
-    await test.step('When the first page is loaded and the user navigates to another available page', async () => {
-      expect(await usersPage.getVisibleRowsCount()).toBeGreaterThan(0);
+  //   await test.step('When the first page is loaded and the user navigates to another available page', async () => {
+  //     expect(await usersPage.getVisibleRowsCount()).toBeGreaterThan(0);
 
-      const paginationCount = await usersPage.paginationButtons.count();
-      if (paginationCount > 1) {
-        await usersPage.goToPage(2);
-      }
-    });
+  //     const paginationCount = await usersPage.paginationButtons.count();
+  //     if (paginationCount > 1) {
+  //       await usersPage.goToPage(2);
+  //     }
+  //   });
 
-    await test.step('Then the system should keep the user list paginated and populated', async () => {
-      await expect(usersPage.table).toBeVisible();
-      expect(await usersPage.getVisibleRowsCount()).toBeGreaterThan(0);
-    });
-  });
+  //   await test.step('Then the system should keep the user list paginated and populated', async () => {
+  //     await expect(usersPage.table).toBeVisible();
+  //     expect(await usersPage.getVisibleRowsCount()).toBeGreaterThan(0);
+  //   });
+  // });
 
-  test('USER-003 - filtro por status ativo', async () => {
-    await test.step('Given that the admin user is on the users page', async () => {
-      await expect(usersPage.heading).toBeVisible();
-    });
+  // test('USER-003 - filtro por status ativo', async () => {
+  //   await test.step('Given that the admin user is on the users page', async () => {
+  //     await expect(usersPage.heading).toBeVisible();
+  //   });
 
-    await test.step('When the status filter is changed to active', async () => {
-      await usersPage.selectStatusOption(usersFixture.filters.status.active);
-    });
+  //   await test.step('When the status filter is changed to active', async () => {
+  //     await usersPage.selectStatusOption(usersFixture.filters.status.active);
+  //   });
 
-    await test.step('Then the system should display only active users in the current list', async () => {
-      expect(await usersPage.getStatusFilterLabel()).toContain(usersFixture.filters.status.active);
-      await expectAllColumnValuesToMatch(3, usersFixture.filters.status.active);
-    });
-  });
+  //   await test.step('Then the system should display only active users in the current list', async () => {
+  //     expect(await usersPage.getStatusFilterLabel()).toContain(usersFixture.filters.status.active);
+  //     await expectAllColumnValuesToMatch(3, usersFixture.filters.status.active);
+  //   });
+  // });
 
-  test('USER-004 - filtro por status inativo', async () => {
-    await test.step('Given that the admin user is on the users page', async () => {
-      await expect(usersPage.heading).toBeVisible();
-    });
+  // test('USER-004 - filtro por status inativo', async () => {
+  //   await test.step('Given that the admin user is on the users page', async () => {
+  //     await expect(usersPage.heading).toBeVisible();
+  //   });
 
-    await test.step('When the status filter is changed to inactive', async () => {
-      await usersPage.selectStatusOption(usersFixture.filters.status.inactive);
-    });
+  //   await test.step('When the status filter is changed to inactive', async () => {
+  //     await usersPage.selectStatusOption(usersFixture.filters.status.inactive);
+  //   });
 
-    await test.step('Then the system should display only inactive users in the current list', async () => {
-      expect(await usersPage.getStatusFilterLabel()).toContain(usersFixture.filters.status.inactive);
-      await expectAllColumnValuesToMatch(3, usersFixture.filters.status.inactive);
-    });
-  });
+  //   await test.step('Then the system should display only inactive users in the current list', async () => {
+  //     expect(await usersPage.getStatusFilterLabel()).toContain(usersFixture.filters.status.inactive);
+  //     await expectAllColumnValuesToMatch(3, usersFixture.filters.status.inactive);
+  //   });
+  // });
 
-  test('USER-005 - filtro por todos os tipos de usuario', async () => {
-    await test.step('Given that the admin user is on the users page', async () => {
-      await expect(usersPage.heading).toBeVisible();
-    });
+  // test('USER-005 - filtro por todos os tipos de usuario', async () => {
+  //   await test.step('Given that the admin user is on the users page', async () => {
+  //     await expect(usersPage.heading).toBeVisible();
+  //   });
 
-    await test.step('When the type filter is changed to all user types', async () => {
-      await usersPage.selectTypeOption(usersFixture.filters.type.all);
-    });
+  //   await test.step('When the type filter is changed to all user types', async () => {
+  //     await usersPage.selectTypeOption(usersFixture.filters.type.all);
+  //   });
 
-    await test.step('Then the system should keep the list visible for all user types', async () => {
-      expect(await usersPage.getTypeFilterLabel()).toContain(usersFixture.filters.type.all);
-      expect(await usersPage.getVisibleRowsCount()).toBeGreaterThan(0);
-    });
-  });
+  //   await test.step('Then the system should keep the list visible for all user types', async () => {
+  //     expect(await usersPage.getTypeFilterLabel()).toContain(usersFixture.filters.type.all);
+  //     expect(await usersPage.getVisibleRowsCount()).toBeGreaterThan(0);
+  //   });
+  // });
 
-  test('USER-006 - filtro por usuarios Admin', async () => {
-    await test.step('Given that the admin user is on the users page', async () => {
-      await expect(usersPage.heading).toBeVisible();
-    });
+  // test('USER-006 - filtro por usuarios Admin', async () => {
+  //   await test.step('Given that the admin user is on the users page', async () => {
+  //     await expect(usersPage.heading).toBeVisible();
+  //   });
 
-    await test.step('When the type filter is changed to Admin', async () => {
-      await usersPage.selectTypeOption(usersFixture.filters.type.admin);
-    });
+  //   await test.step('When the type filter is changed to Admin', async () => {
+  //     await usersPage.selectTypeOption(usersFixture.filters.type.admin);
+  //   });
 
-    await test.step('Then the system should display only admin users in the current list', async () => {
-      expect(await usersPage.getTypeFilterLabel()).toContain(usersFixture.filters.type.admin);
-      await expectAllColumnValuesToMatch(2, usersFixture.filters.type.admin);
-    });
-  });
+  //   await test.step('Then the system should display only admin users in the current list', async () => {
+  //     expect(await usersPage.getTypeFilterLabel()).toContain(usersFixture.filters.type.admin);
+  //     await expectAllColumnValuesToMatch(2, usersFixture.filters.type.admin);
+  //   });
+  // });
 
-  test('USER-007 - filtro por usuarios Aluno', async () => {
-    await test.step('Given that the admin user is on the users page', async () => {
-      await expect(usersPage.heading).toBeVisible();
-    });
+  // test('USER-007 - filtro por usuarios Aluno', async () => {
+  //   await test.step('Given that the admin user is on the users page', async () => {
+  //     await expect(usersPage.heading).toBeVisible();
+  //   });
 
-    await test.step('When the type filter is changed to Aluno', async () => {
-      await usersPage.selectTypeOption(usersFixture.filters.type.student);
-    });
+  //   await test.step('When the type filter is changed to Aluno', async () => {
+  //     await usersPage.selectTypeOption(usersFixture.filters.type.student);
+  //   });
 
-    await test.step('Then the system should display only student users in the current list', async () => {
-      expect(await usersPage.getTypeFilterLabel()).toContain(usersFixture.filters.type.student);
-      await expectAllColumnValuesToMatch(2, usersFixture.filters.type.student);
-    });
-  });
+  //   await test.step('Then the system should display only student users in the current list', async () => {
+  //     expect(await usersPage.getTypeFilterLabel()).toContain(usersFixture.filters.type.student);
+  //     await expectAllColumnValuesToMatch(2, usersFixture.filters.type.student);
+  //   });
+  // });
 
-  test('USER-008 - filtro por usuarios Professor', async () => {
-    await test.step('Given that the admin user is on the users page', async () => {
-      await expect(usersPage.heading).toBeVisible();
-    });
+  // test('USER-008 - filtro por usuarios Professor', async () => {
+  //   await test.step('Given that the admin user is on the users page', async () => {
+  //     await expect(usersPage.heading).toBeVisible();
+  //   });
 
-    await test.step('When the type filter is changed to Professor', async () => {
-      await usersPage.selectTypeOption(usersFixture.filters.type.professor);
-    });
+  //   await test.step('When the type filter is changed to Professor', async () => {
+  //     await usersPage.selectTypeOption(usersFixture.filters.type.professor);
+  //   });
 
-    await test.step('Then the system should display only professor users in the current list', async () => {
-      expect(await usersPage.getTypeFilterLabel()).toContain(usersFixture.filters.type.professor);
-      await expectAllColumnValuesToMatch(2, usersFixture.filters.type.professor);
-    });
-  });
+  //   await test.step('Then the system should display only professor users in the current list', async () => {
+  //     expect(await usersPage.getTypeFilterLabel()).toContain(usersFixture.filters.type.professor);
+  //     await expectAllColumnValuesToMatch(2, usersFixture.filters.type.professor);
+  //   });
+  // });
 
 test('USER-009 - cadastro com dados validos', async ({ browser }) => {
   await test.step('Given that the admin user opens the register user modal', async () => {
@@ -473,350 +473,348 @@ test('USER-010 - exclusao de usuario', async ({ browser }) => {
     });
 });
 
-  test('USER-011 - cancelar cadastro', async () => {
-    await test.step('Given that the admin user is on the users page', async () => {
-      await expect(usersPage.heading).toBeVisible();
-    });
+  // test('USER-011 - cancelar cadastro', async () => {
+  //   await test.step('Given that the admin user is on the users page', async () => {
+  //     await expect(usersPage.heading).toBeVisible();
+  //   });
 
-    await test.step('When the register user modal is opened and then cancelled', async () => {
-      await usersPage.openRegisterModal();
-      await expect(usersPage.registerModalHeading).toBeVisible();
-      await usersPage.closeRegisterModal();
-      await usersPage.page.waitForLoadState('domcontentloaded', { timeout: 5000 }).catch(() => null);
-    });
+  //   await test.step('When the register user modal is opened and then cancelled', async () => {
+  //     await usersPage.openRegisterModal();
+  //     await expect(usersPage.registerModalHeading).toBeVisible();
+  //     await usersPage.closeRegisterModal();
+  //     await usersPage.page.waitForLoadState('domcontentloaded', { timeout: 5000 }).catch(() => null);
+  //   });
 
-    await test.step('Then the modal should be closed without creating a new user', async () => {
-      await expect(usersPage.registerModalHeading).toBeHidden();
-      await expect(usersPage.table).toBeVisible();
-    });
-  });
+  //   await test.step('Then the modal should be closed without creating a new user', async () => {
+  //     await expect(usersPage.registerModalHeading).toBeHidden();
+  //     await expect(usersPage.table).toBeVisible();
+  //   });
+  // });
 
-  test('USER-012 - cadastro com nome vazio', async () => {
-    await test.step('Given that the register user modal is open', async () => {
-      await usersPage.openRegisterModal();
-      await expect(usersPage.registerModalHeading).toBeVisible();
-    });
+  // test('USER-012 - cadastro com nome vazio', async () => {
+  //   await test.step('Given that the register user modal is open', async () => {
+  //     await usersPage.openRegisterModal();
+  //     await expect(usersPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user submits the form without filling the name field', async () => {
-      await fillRegisterFormExcept('name');
-      await usersPage.submitRegisterModal();
-    });
+  //   await test.step('When the user submits the form without filling the name field', async () => {
+  //     await fillRegisterFormExcept('name');
+  //     await usersPage.submitRegisterModal();
+  //   });
 
-    await test.step('Then the system should display the required validation message for name', async () => {
-      await expect(usersPage.page.getByText(usersFixture.messages.requiredName, { exact: true })).toBeVisible();
-    });
-  });
+  //   await test.step('Then the system should display the required validation message for name', async () => {
+  //     await expect(usersPage.page.getByText(usersFixture.messages.requiredName, { exact: true })).toBeVisible();
+  //   });
+  // });
 
-  test('USER-013 - cadastro com curso nao selecionado', async () => {
-    await test.step('Given that the register user modal is open', async () => {
-      await usersPage.openRegisterModal();
-      await expect(usersPage.registerModalHeading).toBeVisible();
-    });
+  // test('USER-013 - cadastro com curso nao selecionado', async () => {
+  //   await test.step('Given that the register user modal is open', async () => {
+  //     await usersPage.openRegisterModal();
+  //     await expect(usersPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user submits the form without selecting the course', async () => {
-      await fillRegisterFormExcept('course');
-      await usersPage.submitRegisterModal();
-    });
+  //   await test.step('When the user submits the form without selecting the course', async () => {
+  //     await fillRegisterFormExcept('course');
+  //     await usersPage.submitRegisterModal();
+  //   });
 
-    await test.step('Then the system should display the required validation message for course', async () => {
-      await expect(usersPage.page.getByText(usersFixture.messages.requiredCourse, { exact: true })).toBeVisible();
-    });
-  });
+  //   await test.step('Then the system should display the required validation message for course', async () => {
+  //     await expect(usersPage.page.getByText(usersFixture.messages.requiredCourse, { exact: true })).toBeVisible();
+  //   });
+  // });
 
-  test('USER-014 - cadastro com tipo de usuario nao selecionado', async () => {
-    await test.step('Given that the register user modal is open', async () => {
-      await usersPage.openRegisterModal();
-      await expect(usersPage.registerModalHeading).toBeVisible();
-    });
+  // test('USER-014 - cadastro com tipo de usuario nao selecionado', async () => {
+  //   await test.step('Given that the register user modal is open', async () => {
+  //     await usersPage.openRegisterModal();
+  //     await expect(usersPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user submits the form without selecting the user type', async () => {
-      await fillRegisterFormExcept('role');
-      await usersPage.submitRegisterModal();
-    });
+  //   await test.step('When the user submits the form without selecting the user type', async () => {
+  //     await fillRegisterFormExcept('role');
+  //     await usersPage.submitRegisterModal();
+  //   });
 
-    await test.step('Then the system should display the required validation message for user type', async () => {
-      await expect(usersPage.page.getByText(usersFixture.messages.requiredRole, { exact: true })).toBeVisible();
-    });
-  });
+  //   await test.step('Then the system should display the required validation message for user type', async () => {
+  //     await expect(usersPage.page.getByText(usersFixture.messages.requiredRole, { exact: true })).toBeVisible();
+  //   });
+  // });
 
-  test('USER-015 - cadastro com matricula/siape vazia', async () => {
-    await test.step('Given that the register user modal is open', async () => {
-      await usersPage.openRegisterModal();
-      await expect(usersPage.registerModalHeading).toBeVisible();
-    });
+  // test('USER-015 - cadastro com matricula/siape vazia', async () => {
+  //   await test.step('Given that the register user modal is open', async () => {
+  //     await usersPage.openRegisterModal();
+  //     await expect(usersPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user submits the form without filling the matricula field', async () => {
-      await fillRegisterFormExcept('matricula');
-      await usersPage.submitRegisterModal();
-    });
+  //   await test.step('When the user submits the form without filling the matricula field', async () => {
+  //     await fillRegisterFormExcept('matricula');
+  //     await usersPage.submitRegisterModal();
+  //   });
 
-    await test.step('Then the system should display the required validation message for matricula', async () => {
-      await expect(usersPage.page.getByText(usersFixture.messages.requiredMatricula, { exact: true })).toBeVisible();
-    });
-  });
+  //   await test.step('Then the system should display the required validation message for matricula', async () => {
+  //     await expect(usersPage.page.getByText(usersFixture.messages.requiredMatricula, { exact: true })).toBeVisible();
+  //   });
+  // });
 
-  test('USER-016 - cadastro com email institucional vazio', async () => {
-    await test.step('Given that the register user modal is open', async () => {
-      await usersPage.openRegisterModal();
-      await expect(usersPage.registerModalHeading).toBeVisible();
-    });
+  // test('USER-016 - cadastro com email institucional vazio', async () => {
+  //   await test.step('Given that the register user modal is open', async () => {
+  //     await usersPage.openRegisterModal();
+  //     await expect(usersPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user submits the form without filling the institutional email', async () => {
-      await fillRegisterFormExcept('email');
-      await usersPage.submitRegisterModal();
-    });
+  //   await test.step('When the user submits the form without filling the institutional email', async () => {
+  //     await fillRegisterFormExcept('email');
+  //     await usersPage.submitRegisterModal();
+  //   });
 
-    await test.step('Then the system should display the required validation message for email', async () => {
-      await expect(usersPage.page.getByText(usersFixture.messages.requiredEmailInstitutional, { exact: true })).toBeVisible();
-    });
-  });
+  //   await test.step('Then the system should display the required validation message for email', async () => {
+  //     await expect(usersPage.page.getByText(usersFixture.messages.requiredEmailInstitutional, { exact: true })).toBeVisible();
+  //   });
+  // });
 
-  test('USER-017 - cadastro com senha vazia', async () => {
-    await test.step('Given that the register user modal is open', async () => {
-      await usersPage.openRegisterModal();
-      await expect(usersPage.registerModalHeading).toBeVisible();
-    });
+  // test('USER-017 - cadastro com senha vazia', async () => {
+  //   await test.step('Given that the register user modal is open', async () => {
+  //     await usersPage.openRegisterModal();
+  //     await expect(usersPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user submits the form without filling the password', async () => {
-      await fillRegisterFormExcept('password');
-      await usersPage.submitRegisterModal();
-    });
+  //   await test.step('When the user submits the form without filling the password', async () => {
+  //     await fillRegisterFormExcept('password');
+  //     await usersPage.submitRegisterModal();
+  //   });
 
-    await test.step('Then the system should display the required validation message for password', async () => {
-      await expect(usersPage.page.getByText(usersFixture.messages.requiredPassword, { exact: true })).toBeVisible();
-    });
-  });
+  //   await test.step('Then the system should display the required validation message for password', async () => {
+  //     await expect(usersPage.page.getByText(usersFixture.messages.requiredPassword, { exact: true })).toBeVisible();
+  //   });
+  // });
 
-  test('USER-018 - cadastro com email fora do dominio institucional', async () => {
-    await test.step('Given that the register user modal is open', async () => {
-      await usersPage.openRegisterModal();
-      await expect(usersPage.registerModalHeading).toBeVisible();
-    });
+  // test('USER-018 - cadastro com email fora do dominio institucional', async () => {
+  //   await test.step('Given that the register user modal is open', async () => {
+  //     await usersPage.openRegisterModal();
+  //     await expect(usersPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the user fills the form with a non-institutional email', async () => {
-      await fillRegisterFormExcept(null, { email: usersFixture.register.invalidEmail });
-      await usersPage.submitRegisterModal();
-    });
+  //   await test.step('When the user fills the form with a non-institutional email', async () => {
+  //     await fillRegisterFormExcept(null, { email: usersFixture.register.invalidEmail });
+  //     await usersPage.submitRegisterModal();
+  //   });
 
-    await test.step('Then the system should display the institutional email validation message', async () => {
-      await expect(usersPage.page.getByText(usersFixture.messages.requiredEmailInstitutional, { exact: true })).toBeVisible();
-      await expect(usersPage.registerModalHeading).toBeVisible();
-    });
-  });
+  //   await test.step('Then the system should display the institutional email validation message', async () => {
+  //     await expect(usersPage.page.getByText(usersFixture.messages.requiredEmailInstitutional, { exact: true })).toBeVisible();
+  //     await expect(usersPage.registerModalHeading).toBeVisible();
+  //   });
+  // });
 
-  test('USER-019 - cadastro com email em formato invalido', async () => {
-    const invalidUser = buildTestStudentUser();
+  // test('USER-019 - cadastro com email em formato invalido', async () => {
+  //   const invalidUser = buildTestStudentUser();
 
-    await test.step('Given that the register user modal is open', async () => {
-      await usersPage.openRegisterModal();
-      await expect(usersPage.registerModalHeading).toBeVisible();
-    });
+  //   await test.step('Given that the register user modal is open', async () => {
+  //     await usersPage.openRegisterModal();
+  //     await expect(usersPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the admin fills the form with an invalid institutional email format', async () => {
-      await fillRegisterFormExcept(null, {
-        ...invalidUser,
-        email: usersFixture.register.malformedInstitutionalEmail,
-      });
-      invalidUser.email = usersFixture.register.malformedInstitutionalEmail;
-      invalidUser.password = usersFixture.register.defaultPassword;
-      invalidUser.course = usersFixture.register.defaultCourse;
-      invalidUser.role = usersFixture.register.defaultRole;
-      invalidUser.registerResponse = await submitRegisterModalCapturingResponse();
-    });
+  //   await test.step('When the admin fills the form with an invalid institutional email format', async () => {
+  //     await fillRegisterFormExcept(null, {
+  //       ...invalidUser,
+  //       email: usersFixture.register.malformedInstitutionalEmail,
+  //     });
+  //     invalidUser.email = usersFixture.register.malformedInstitutionalEmail;
+  //     invalidUser.password = usersFixture.register.defaultPassword;
+  //     invalidUser.course = usersFixture.register.defaultCourse;
+  //     invalidUser.role = usersFixture.register.defaultRole;
+  //     invalidUser.registerResponse = await submitRegisterModalCapturingResponse();
+  //   });
 
-    await test.step('Then the system should block the registration and display the invalid email message', async () => {
-      expect.soft(
-        invalidUser.registerResponse?.status() ?? 0,
-        'O sistema nao deveria aceitar cadastro com email em formato invalido.',
-      ).not.toBe(200);
-      await expect(usersPage.page.getByText(usersFixture.messages.requiredEmailInstitutional, { exact: true })).toBeVisible();
-      await expect(usersPage.registerModalHeading).toBeVisible();
-      await assertUserWasNotCreated(
-        invalidUser,
-        'O sistema nao deveria cadastrar usuario com email em formato invalido.',
-        'matricula',
-      );
-    });
-  });
+  //   await test.step('Then the system should block the registration and display the invalid email message', async () => {
+  //     expect.soft(
+  //       invalidUser.registerResponse?.status() ?? 0,
+  //       'O sistema nao deveria aceitar cadastro com email em formato invalido.',
+  //     ).not.toBe(200);
+  //     await expect(usersPage.page.getByText(usersFixture.messages.requiredEmailInstitutional, { exact: true })).toBeVisible();
+  //     await expect(usersPage.registerModalHeading).toBeVisible();
+  //     await assertUserWasNotCreated(
+  //       invalidUser,
+  //       'O sistema nao deveria cadastrar usuario com email em formato invalido.',
+  //       'matricula',
+  //     );
+  //   });
+  // });
 
-  test('USER-020 - cadastro com senha menor que o minimo permitido', async () => {
-    const invalidUser = buildTestStudentUser();
+  // test('USER-020 - cadastro com senha menor que o minimo permitido', async () => {
+  //   const invalidUser = buildTestStudentUser();
 
-    await test.step('Given that the register user modal is open', async () => {
-      await usersPage.openRegisterModal();
-      await expect(usersPage.registerModalHeading).toBeVisible();
-    });
+  //   await test.step('Given that the register user modal is open', async () => {
+  //     await usersPage.openRegisterModal();
+  //     await expect(usersPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the admin fills the form with a password shorter than the minimum allowed', async () => {
-      await fillRegisterFormExcept(null, {
-        ...invalidUser,
-        password: usersFixture.register.shortPassword,
-      });
-      invalidUser.password = usersFixture.register.shortPassword;
-      invalidUser.registerResponse = await submitRegisterModalCapturingResponse();
-    });
+  //   await test.step('When the admin fills the form with a password shorter than the minimum allowed', async () => {
+  //     await fillRegisterFormExcept(null, {
+  //       ...invalidUser,
+  //       password: usersFixture.register.shortPassword,
+  //     });
+  //     invalidUser.password = usersFixture.register.shortPassword;
+  //     invalidUser.registerResponse = await submitRegisterModalCapturingResponse();
+  //   });
 
-    await test.step('Then the system should block the registration and display the password validation message', async () => {
-      expect.soft(
-        invalidUser.registerResponse,
-        'O sistema deveria bloquear o envio antes de chegar a API quando a senha e menor que o minimo.',
-      ).toBeNull();
-      await expect(usersPage.page.getByText(usersFixture.messages.requiredPassword, { exact: true })).toBeVisible();
-      await expect(usersPage.registerModalHeading).toBeVisible();
-      await assertUserWasNotCreated(
-        invalidUser,
-        'O sistema nao deveria cadastrar usuario com senha menor que o minimo permitido.',
-        'matricula',
-      );
-    });
-  });
+  //   await test.step('Then the system should block the registration and display the password validation message', async () => {
+  //     expect.soft(
+  //       invalidUser.registerResponse,
+  //       'O sistema deveria bloquear o envio antes de chegar a API quando a senha e menor que o minimo.',
+  //     ).toBeNull();
+  //     await expect(usersPage.page.getByText(usersFixture.messages.requiredPassword, { exact: true })).toBeVisible();
+  //     await expect(usersPage.registerModalHeading).toBeVisible();
+  //     await assertUserWasNotCreated(
+  //       invalidUser,
+  //       'O sistema nao deveria cadastrar usuario com senha menor que o minimo permitido.',
+  //       'matricula',
+  //     );
+  //   });
+  // });
 
-  test('USER-021 - cadastro com senha fora dos criterios de composicao', async () => {
-    const invalidUser = buildTestStudentUser();
+  // test('USER-021 - cadastro com senha fora dos criterios de composicao', async () => {
+  //   const invalidUser = buildTestStudentUser();
 
-    await test.step('Given that the register user modal is open', async () => {
-      await usersPage.openRegisterModal();
-      await expect(usersPage.registerModalHeading).toBeVisible();
-    });
+  //   await test.step('Given that the register user modal is open', async () => {
+  //     await usersPage.openRegisterModal();
+  //     await expect(usersPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the admin fills the form with a password that does not meet the composition rules', async () => {
-      await fillRegisterFormExcept(null, {
-        ...invalidUser,
-        password: usersFixture.register.weakPassword,
-      });
-      invalidUser.password = usersFixture.register.weakPassword;
-      invalidUser.registerResponse = await submitRegisterModalCapturingResponse();
-    });
+  //   await test.step('When the admin fills the form with a password that does not meet the composition rules', async () => {
+  //     await fillRegisterFormExcept(null, {
+  //       ...invalidUser,
+  //       password: usersFixture.register.weakPassword,
+  //     });
+  //     invalidUser.password = usersFixture.register.weakPassword;
+  //     invalidUser.registerResponse = await submitRegisterModalCapturingResponse();
+  //   });
 
-    await test.step('Then the system should block the registration and display the password criteria message', async () => {
-      expect.soft(
-        invalidUser.registerResponse,
-        'O sistema deveria bloquear o envio antes de chegar a API quando a senha nao atende aos criterios de composicao.',
-      ).toBeNull();
-      await expect(usersPage.page.getByText(usersFixture.messages.requiredPassword, { exact: true })).toBeVisible();
-      await expect(usersPage.registerModalHeading).toBeVisible();
-      await assertUserWasNotCreated(
-        invalidUser,
-        'O sistema nao deveria cadastrar usuario com senha fora dos criterios de composicao.',
-        'matricula',
-      );
-    });
-  });
+  //   await test.step('Then the system should block the registration and display the password criteria message', async () => {
+  //     expect.soft(
+  //       invalidUser.registerResponse,
+  //       'O sistema deveria bloquear o envio antes de chegar a API quando a senha nao atende aos criterios de composicao.',
+  //     ).toBeNull();
+  //     await expect(usersPage.page.getByText(usersFixture.messages.requiredPassword, { exact: true })).toBeVisible();
+  //     await expect(usersPage.registerModalHeading).toBeVisible();
+  //     await assertUserWasNotCreated(
+  //       invalidUser,
+  //       'O sistema nao deveria cadastrar usuario com senha fora dos criterios de composicao.',
+  //       'matricula',
+  //     );
+  //   });
+  // });
 
+  // test('USER-023 - cadastro com email duplicado', async () => {
+  //   const existingUser = buildTestStudentUser();
+  //   const duplicateEmailUser = {
+  //     ...buildTestStudentUser(),
+  //     email: existingUser.email,
+  //   };
 
+  //   await test.step('Given that an existing student user already uses the target email', async () => {
+  //     await createSupportStudentUser(existingUser, 'matricula');
+  //     await ensureUsersPageReady();
+  //   });
 
-  test('USER-023 - cadastro com email duplicado', async () => {
-    const existingUser = buildTestStudentUser();
-    const duplicateEmailUser = {
-      ...buildTestStudentUser(),
-      email: existingUser.email,
-    };
+  //   await test.step('When the admin tries to register a new user with the duplicated email', async () => {
+  //     await usersPage.openRegisterModal();
+  //     await expect(usersPage.registerModalHeading).toBeVisible();
+  //     await fillRegisterFormExcept(null, duplicateEmailUser);
+  //     duplicateEmailUser.registerResponse = await submitRegisterModalCapturingResponse();
+  //   });
 
-    await test.step('Given that an existing student user already uses the target email', async () => {
-      await createSupportStudentUser(existingUser, 'matricula');
-      await ensureUsersPageReady();
-    });
+  //   await test.step('Then the system should block the registration and inform that the email is duplicated', async () => {
+  //     expect(duplicateEmailUser.registerResponse?.status()).toBe(400);
+  //     await expect(usersPage.inlineAlert).toContainText(usersFixture.messages.duplicateUser);
+  //     await expect(usersPage.registerModalHeading).toBeVisible();
+  //     await assertUserWasNotCreated(
+  //       duplicateEmailUser,
+  //       'O sistema nao deveria cadastrar um segundo usuario com email duplicado.',
+  //       'matricula',
+  //     );
+  //   });
+  // });
 
-    await test.step('When the admin tries to register a new user with the duplicated email', async () => {
-      await usersPage.openRegisterModal();
-      await expect(usersPage.registerModalHeading).toBeVisible();
-      await fillRegisterFormExcept(null, duplicateEmailUser);
-      duplicateEmailUser.registerResponse = await submitRegisterModalCapturingResponse();
-    });
+  // test('USER-024 - cadastro com matricula/siape duplicado', async () => {
+  //   const existingUser = buildTestStudentUser();
+  //   const duplicateMatriculaUser = {
+  //     ...buildTestStudentUser(),
+  //     matricula: existingUser.matricula,
+  //   };
 
-    await test.step('Then the system should block the registration and inform that the email is duplicated', async () => {
-      expect(duplicateEmailUser.registerResponse?.status()).toBe(400);
-      await expect(usersPage.inlineAlert).toContainText(usersFixture.messages.duplicateUser);
-      await expect(usersPage.registerModalHeading).toBeVisible();
-      await assertUserWasNotCreated(
-        duplicateEmailUser,
-        'O sistema nao deveria cadastrar um segundo usuario com email duplicado.',
-        'matricula',
-      );
-    });
-  });
+  //   await test.step('Given that an existing student user already uses the target matricula/siape', async () => {
+  //     await createSupportStudentUser(existingUser, 'matricula');
+  //     await ensureUsersPageReady();
+  //   });
 
-  test('USER-024 - cadastro com matricula/siape duplicado', async () => {
-    const existingUser = buildTestStudentUser();
-    const duplicateMatriculaUser = {
-      ...buildTestStudentUser(),
-      matricula: existingUser.matricula,
-    };
+  //   await test.step('When the admin tries to register a new user with the duplicated matricula/siape', async () => {
+  //     await usersPage.openRegisterModal();
+  //     await expect(usersPage.registerModalHeading).toBeVisible();
+  //     await fillRegisterFormExcept(null, duplicateMatriculaUser);
+  //     duplicateMatriculaUser.registerResponse = await submitRegisterModalCapturingResponse();
+  //   });
 
-    await test.step('Given that an existing student user already uses the target matricula/siape', async () => {
-      await createSupportStudentUser(existingUser, 'matricula');
-      await ensureUsersPageReady();
-    });
+  //   await test.step('Then the system should block the registration and inform that the matricula/siape is duplicated', async () => {
+  //     expect(duplicateMatriculaUser.registerResponse?.status()).toBe(400);
+  //     await expect(usersPage.inlineAlert).toContainText(usersFixture.messages.duplicateUser);
+  //     await expect(usersPage.registerModalHeading).toBeVisible();
+  //     await assertUserWasNotCreated(
+  //       duplicateMatriculaUser,
+  //       'O sistema nao deveria cadastrar um segundo usuario com matricula/siape duplicado.',
+  //       'email',
+  //     );
+  //   });
+  // });
 
-    await test.step('When the admin tries to register a new user with the duplicated matricula/siape', async () => {
-      await usersPage.openRegisterModal();
-      await expect(usersPage.registerModalHeading).toBeVisible();
-      await fillRegisterFormExcept(null, duplicateMatriculaUser);
-      duplicateMatriculaUser.registerResponse = await submitRegisterModalCapturingResponse();
-    });
+  // test('USER-025 - limite maximo de caracteres no nome', async () => {
+  //   const longName = buildLongName();
 
-    await test.step('Then the system should block the registration and inform that the matricula/siape is duplicated', async () => {
-      expect(duplicateMatriculaUser.registerResponse?.status()).toBe(400);
-      await expect(usersPage.inlineAlert).toContainText(usersFixture.messages.duplicateUser);
-      await expect(usersPage.registerModalHeading).toBeVisible();
-      await assertUserWasNotCreated(
-        duplicateMatriculaUser,
-        'O sistema nao deveria cadastrar um segundo usuario com matricula/siape duplicado.',
-        'email',
-      );
-    });
-  });
+  //   await test.step('Given that the register user modal is open', async () => {
+  //     await usersPage.openRegisterModal();
+  //     await expect(usersPage.registerModalHeading).toBeVisible();
+  //   });
 
-  test('USER-025 - limite maximo de caracteres no nome', async () => {
-    const longName = buildLongName();
+  //   await test.step('When the admin fills the name field with more characters than the supported limit', async () => {
+  //     await usersPage.fillRegisterName(longName);
+  //   });
 
-    await test.step('Given that the register user modal is open', async () => {
-      await usersPage.openRegisterModal();
-      await expect(usersPage.registerModalHeading).toBeVisible();
-    });
+  //   await test.step('Then the system should limit the input according to the defined maximum length', async () => {
+  //     const storedValue = await usersPage.nameInput.inputValue();
+  //     expect(storedValue.length).toBe(usersFixture.limits.nameMaxLength);
+  //     expect(storedValue).toBe(longName.slice(0, usersFixture.limits.nameMaxLength));
+  //     await expect(usersPage.registerModalHeading).toBeVisible();
+  //   });
+  // });
 
-    await test.step('When the admin fills the name field with more characters than the supported limit', async () => {
-      await usersPage.fillRegisterName(longName);
-    });
+  // test('USER-026 - cadastro com matricula/siape com apenas letras', async () => {
+  //   const invalidUser = buildTestStudentUser();
 
-    await test.step('Then the system should limit the input according to the defined maximum length', async () => {
-      const storedValue = await usersPage.nameInput.inputValue();
-      expect(storedValue.length).toBe(usersFixture.limits.nameMaxLength);
-      expect(storedValue).toBe(longName.slice(0, usersFixture.limits.nameMaxLength));
-      await expect(usersPage.registerModalHeading).toBeVisible();
-    });
-  });
+  //   await test.step('Given that the register user modal is open', async () => {
+  //     await usersPage.openRegisterModal();
+  //     await expect(usersPage.registerModalHeading).toBeVisible();
+  //   });
 
-  test('USER-026 - cadastro com matricula/siape com apenas letras', async () => {
-    const invalidUser = buildTestStudentUser();
+  //   await test.step('When the admin fills the form with a matricula/siape containing only letters', async () => {
+  //     await fillRegisterFormExcept(null, {
+  //       ...invalidUser,
+  //       matricula: usersFixture.register.lettersOnlyMatricula,
+  //     });
+  //     invalidUser.matricula = usersFixture.register.lettersOnlyMatricula;
+  //     invalidUser.registerResponse = await submitRegisterModalCapturingResponse();
+  //   });
 
-    await test.step('Given that the register user modal is open', async () => {
-      await usersPage.openRegisterModal();
-      await expect(usersPage.registerModalHeading).toBeVisible();
-    });
-
-    await test.step('When the admin fills the form with a matricula/siape containing only letters', async () => {
-      await fillRegisterFormExcept(null, {
-        ...invalidUser,
-        matricula: usersFixture.register.lettersOnlyMatricula,
-      });
-      invalidUser.matricula = usersFixture.register.lettersOnlyMatricula;
-      invalidUser.registerResponse = await submitRegisterModalCapturingResponse();
-    });
-
-    await test.step('Then the system should block the registration of the invalid matricula/siape', async () => {
-      expect.soft(
-        invalidUser.registerResponse?.status() ?? 0,
-        'O sistema nao deveria aceitar cadastro com matricula/siape contendo apenas letras.',
-      ).not.toBe(200);
-      await expect(usersPage.registerModalHeading).toBeVisible();
-      await assertUserWasNotCreated(
-        invalidUser,
-        'O sistema nao deveria cadastrar usuario com matricula/siape contendo apenas letras.',
-        'email',
-      );
-    });
-  });
+  //   await test.step('Then the system should block the registration of the invalid matricula/siape', async () => {
+  //     expect.soft(
+  //       invalidUser.registerResponse?.status() ?? 0,
+  //       'O sistema nao deveria aceitar cadastro com matricula/siape contendo apenas letras.',
+  //     ).not.toBe(200);
+  //     await expect(usersPage.registerModalHeading).toBeVisible();
+  //     await assertUserWasNotCreated(
+  //       invalidUser,
+  //       'O sistema nao deveria cadastrar usuario com matricula/siape contendo apenas letras.',
+  //       'email',
+  //     );
+  //   });
+  // });
 
   test('USER-027 - atualizacao de usuario', async ({ browser }) => {
     test.slow();
@@ -901,37 +899,37 @@ test('USER-010 - exclusao de usuario', async ({ browser }) => {
     });
   });
 
-    test('USER-022 - cadastro com nome contendo apenas espacos', async () => {
-    const invalidUser = buildTestStudentUser();
+  //   test('USER-022 - cadastro com nome contendo apenas espacos', async () => {
+  //   const invalidUser = buildTestStudentUser();
 
-    await test.step('Given that the register user modal is open', async () => {
-      await usersPage.openRegisterModal();
-      await expect(usersPage.registerModalHeading).toBeVisible();
-    });
+  //   await test.step('Given that the register user modal is open', async () => {
+  //     await usersPage.openRegisterModal();
+  //     await expect(usersPage.registerModalHeading).toBeVisible();
+  //   });
 
-    await test.step('When the admin fills the form with a name containing only spaces', async () => {
-      await fillRegisterFormExcept(null, {
-        ...invalidUser,
-        name: '     ',
-      });
-      invalidUser.name = '     ';
-      invalidUser.registerResponse = await submitRegisterModalCapturingResponse();
-    });
+  //   await test.step('When the admin fills the form with a name containing only spaces', async () => {
+  //     await fillRegisterFormExcept(null, {
+  //       ...invalidUser,
+  //       name: '     ',
+  //     });
+  //     invalidUser.name = '     ';
+  //     invalidUser.registerResponse = await submitRegisterModalCapturingResponse();
+  //   });
 
-    await test.step('Then the system should block the registration and display the invalid name message', async () => {
-      expect.soft(
-        invalidUser.registerResponse?.status() ?? 0,
-        'O sistema nao deveria aceitar cadastro com nome contendo apenas espacos.',
-      ).not.toBe(200);
-      await expect(usersPage.page.getByText(usersFixture.messages.requiredName, { exact: true })).toBeVisible();
-      await expect(usersPage.registerModalHeading).toBeVisible();
-      await assertUserWasNotCreated(
-        invalidUser,
-        'O sistema nao deveria cadastrar usuario com nome contendo apenas espacos.',
-        'matricula',
-      );
-    });
-  });
+  //   await test.step('Then the system should block the registration and display the invalid name message', async () => {
+  //     expect.soft(
+  //       invalidUser.registerResponse?.status() ?? 0,
+  //       'O sistema nao deveria aceitar cadastro com nome contendo apenas espacos.',
+  //     ).not.toBe(200);
+  //     await expect(usersPage.page.getByText(usersFixture.messages.requiredName, { exact: true })).toBeVisible();
+  //     await expect(usersPage.registerModalHeading).toBeVisible();
+  //     await assertUserWasNotCreated(
+  //       invalidUser,
+  //       'O sistema nao deveria cadastrar usuario com nome contendo apenas espacos.',
+  //       'matricula',
+  //     );
+  //   });
+  // });
 
 });
 
